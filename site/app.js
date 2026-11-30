@@ -44,6 +44,8 @@
   const dialog = document.querySelector('#project-dialog');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let lastTrigger = null;
+  let spotlightGallery;
+  let dialogGallery;
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -66,7 +68,7 @@
     return image;
   }
 
-  function makeMedia(project, expanded = false) {
+  function makeMedia(project) {
     const tone = project.category === 'AI & Data' ? 'data' : project.category;
     const box = element('div', `media media--${tone}`);
     const fallback = () => {
@@ -79,13 +81,14 @@
       illustration.append(stages);
       box.replaceChildren(illustration);
     };
-    if (!project.image) {
+    const cover = window.portfolioCover(project);
+    if (!cover) {
       fallback();
       return box;
     }
     if (categoriesWithPortraits.has(project.id)) box.classList.add('media--phone');
-    if (expanded) box.classList.add('is-expanded');
-    const img = artwork(project.image, project.alt, expanded);
+    const img = artwork(cover.src, cover.alt);
+    if (cover.position) img.style.objectPosition = cover.position;
     img.addEventListener('error', fallback, { once: true });
     box.append(img);
     return box;
@@ -128,15 +131,6 @@
     return card;
   }
 
-  function makeSpotlightVisual(project) {
-    const visual = element('div', 'spotlight-visual');
-    const main = artwork(project.image, project.alt, true);
-    main.className = 'spotlight-screen';
-    main.addEventListener('error', () => main.replaceWith(makeMedia(project)), { once: true });
-    visual.append(main);
-    return visual;
-  }
-
   function showSpotlight() {
     const section = document.querySelector('#project-spotlight');
     const options = document.querySelector('#spotlight-options');
@@ -155,13 +149,15 @@
       const open = element('button', 'button button-primary', projectAction(project));
       open.type = 'button';
       open.setAttribute('aria-haspopup', 'dialog');
-      open.addEventListener('click', () => openProject(project, open));
+      open.addEventListener('click', () => openProject(project, open, spotlightGallery.current()));
       const actions = element('div', 'spotlight-actions');
       const source = project.links.find(link => link.label === 'View source');
       actions.append(open);
       if (source) actions.append(externalLink('View source', source.url, false));
       copy.append(meta, title, element('p', 'spotlight-description', project.description), actions);
-      panel.replaceChildren(copy, makeSpotlightVisual(project));
+      spotlightGallery?.stop();
+      spotlightGallery = window.createPortfolioGallery(project, { compact: true });
+      panel.replaceChildren(copy, spotlightGallery.gallery);
     }
 
     items.forEach(item => {
@@ -173,9 +169,6 @@
     });
     select(items[0], options.firstElementChild);
     section.hidden = false;
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => section.classList.toggle('in-view', entry.isIntersecting)).observe(panel);
-    }
   }
 
   function setProjectUrl(id) {
@@ -185,15 +178,18 @@
     history.replaceState(null, '', url);
   }
 
-  function openProject(project, trigger = null) {
+  function openProject(project, trigger = null, initialSlide = 0) {
     lastTrigger = trigger;
     setTheme(dialog, project);
-    dialog.dataset.hasImage = String(Boolean(project.image));
+    dialog.dataset.gallery = project.category;
+    spotlightGallery?.stop();
+    dialogGallery?.stop();
+    dialogGallery = window.createPortfolioGallery(project, { initialSlide });
     dialog.querySelector('#dialog-category').textContent = `${project.category} · ${project.status}`;
     dialog.querySelector('#dialog-title').textContent = project.title;
     dialog.querySelector('#dialog-description').textContent = project.description;
     dialog.querySelector('#dialog-detail').textContent = project.detail;
-    dialog.querySelector('#dialog-media').replaceChildren(makeMedia(project, true));
+    dialog.querySelector('#dialog-media').replaceChildren(dialogGallery.gallery);
     dialog.querySelector('#dialog-story-title').textContent = project.story.heading;
     const points = project.story.points.map(([label, detail]) => {
       const point = element('div', 'story-point');
@@ -220,6 +216,7 @@
     if (onBackdrop) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    dialogGallery?.stop();
     document.body.classList.remove('dialog-open');
     setProjectUrl(null);
     lastTrigger?.focus({ preventScroll: true });
