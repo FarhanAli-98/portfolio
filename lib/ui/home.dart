@@ -426,7 +426,7 @@ class HomePage extends StatelessWidget {
         GestureDetector(
           onTap: () {
             html.window.open(
-                "https://www.linkedin.com/in/farhan-ali-64a254209", "LinkedIn");
+                "https://www.linkedin.com/in/farhan-a-64a254209/", "LinkedIn");
           },
           child: Image.network(
             Assets.linkedin,
