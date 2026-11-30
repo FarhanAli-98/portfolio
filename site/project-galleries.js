@@ -6,8 +6,6 @@
   const pexels = 'https://www.pexels.com/license/';
   const raw = 'https://raw.githubusercontent.com/FarhanAli-98/medic/main';
   const screenshot = (label, src, alt) => ({ label, src, alt, kind: 'portrait', caption: 'Official app store screenshot.' });
-  const stage = (label, title, facts) => ({ label, title, facts });
-  const workflow = (caption, stages) => ({ label: 'Workflow', kind: 'workflow', caption, stages });
   const pakistan = ['Malik.xayn / Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:Wheat_fields,_Ahmedpur_East_,_Pakistan.jpg', 'CC BY-SA 4.0', cc4];
   const punjab = ['Smohsin / Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:Wheat_Fields_in_Punjab.jpg', 'CC BY-SA 4.0', cc4];
 
@@ -19,11 +17,6 @@
         caption: 'Wheat fields in Ahmedpur East. The forecast covers Pakistan as a whole.',
         credit: pakistan, metric: ['Pakistan · 2024 forecast', '3.62 t/ha', 'World Bank holdout'],
       },
-      workflow('Follow the 2024 forecast from harvest records to an estimated yield.', [
-        stage('Collect', 'Start with five harvests', [['Region', 'Pakistan'], ['Last known yield', '3,626 kg/ha'], ['Source', 'World Bank / FAO']]),
-        stage('Model', 'Turn history into model inputs', [['Recent movement', '+163 kg/ha'], ['Five-year mean', '3,418 kg/ha'], ['Estimator', 'Ridge regression']]),
-        stage('Forecast', 'Estimate the next harvest', [['Forecast', '3,624 kg/ha'], ['Estimated range', '3,210–3,951 kg/ha'], ['Observed', '3,621 kg/ha']]),
-      ]),
       {
         label: 'Forecast results', kind: 'evidence', src: output('crop'),
         alt: 'Chart comparing observed and forecast cereal yields in Pakistan from 2019 to 2024',
@@ -43,11 +36,6 @@
         credit: ['National Institute of Standards and Technology / Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:Smart_Meter_(10945291434).jpg'],
         metric: ['Next-hour estimate', '805 Wh', 'UCI holdout'],
       },
-      workflow('Follow the forecast for the final hour of the UCI household holdout.', [
-        stage('Read', 'Collect earlier readings', [['Interval', '10 minutes'], ['Previous hour', '810 Wh'], ['Outdoor temperature', '22.9 °C']]),
-        stage('Aggregate', 'Align the readings by hour', [['Prior six-hour mean', '1,073 Wh'], ['Same hour yesterday', '2,640 Wh'], ['Forecast horizon', 'One hour']]),
-        stage('Predict', 'Compare the estimate to the meter', [['Forecast', '805 Wh'], ['Estimated range', '497–1,238 Wh'], ['Observed', '1,080 Wh']]),
-      ]),
       {
         label: 'Forecast results', kind: 'evidence', src: output('energy'), alt: 'Observed and predicted appliance energy over 48 hours',
         caption: 'A 48-hour view into the holdout. The interval reflects how much demand can vary from the point estimate.',
@@ -64,11 +52,6 @@
         alt: 'The same unannotated German road scene, with small signs on the right',
         caption: 'The original photograph before the detector runs.', credit: benchmark,
       },
-      workflow('The workflow uses scores from the saved detector’s run on this road image.', [
-        stage('Prepare', 'Resize the full road scene', [['Input', 'RGB road photograph'], ['Model canvas', '384 × 224'], ['Scope', 'Four sign families']]),
-        stage('Detect', 'Score candidate locations', [['Network', 'Single-stage CNN'], ['Scoring', 'Location and sign family'], ['Threshold', '0.45']]),
-        stage('Review', 'Draw boxes for the remaining detections', [['Highest score', '87.6%'], ['Highest-scoring family', 'Restriction'], ['Output', 'Annotated image']]),
-      ]),
     ],
     'ml-face': [
       {
@@ -78,11 +61,6 @@
         credit: ['Caleb Oquendo / Pexels', 'https://www.pexels.com/photo/modern-desk-setup-with-camera-and-monitor-35598863/', 'Pexels License', pexels],
         metric: ['Processing', 'Local only', 'Consent-based enrollment'],
       },
-      workflow('Follow enrollment, facial alignment, and local matching.', [
-        stage('Enroll', 'Create a private profile', [['Photos', '2–6 from one participant'], ['Detection', 'YuNet'], ['Photo storage', 'In memory']]),
-        stage('Encode', 'Align the face and build a profile', [['Landmarks', '5 points'], ['Embedding', '128 values'], ['Encoder', 'SFace']]),
-        stage('Compare', 'Check a new photo against the gallery', [['Minimum similarity', '0.50'], ['Minimum lead', '0.08'], ['Possible result', 'Match or unknown']]),
-      ]),
       {
         label: 'Landmarks', kind: 'evidence', src: output('face'), alt: 'Diagram showing five landmarks and the local face recognition stages',
         caption: 'An illustrated view of alignment and matching. The local gallery starts empty.',
@@ -96,11 +74,6 @@
         credit: ['Ron Lach / Pexels', 'https://www.pexels.com/photo/a-clothes-in-the-store-8311879/', 'Pexels License', pexels],
         metric: ['UCI retail catalog', '145 items', 'Ranked from UCI purchase history'],
       },
-      workflow('The shipped model ranks these accessories from a real purchase-history dataset.', [
-        stage('Choose', 'Start with a catalog selection', [['Selected item', 'Silver Disco Handbag'], ['Catalog', 'UCI apparel and accessories'], ['Input', '1 selected product']]),
-        stage('Rank', 'Find items shoppers bought together', [['Method', 'Item-to-item similarity'], ['Signals', 'Past co-purchases'], ['Fallback', 'Popular products']]),
-        stage('Recommend', 'Build a ranked list', [['First', 'Pink Disco Handbag'], ['Second', 'Blue Disco Handbag'], ['Third', 'Vintage Bead Pink Purse']]),
-      ]),
       {
         label: 'Ranked results', kind: 'evidence', src: 'assets/ml/fashion-ranking.webp',
         alt: 'The Silver Disco Handbag selection and three ranked recommendations from UCI purchase data',

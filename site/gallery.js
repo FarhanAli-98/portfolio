@@ -17,16 +17,14 @@
   }
 
   function getSlides(project) {
-    const slides = galleryData[project.id] || [];
-    if (slides.some(slide => slide.kind === 'workflow')) return slides;
-    const points = project.story.points.length
-      ? project.story.points
-      : [[project.story.heading, project.detail]];
-    const stages = points.map(([label, title]) => ({ label, title, facts: [] }));
-    const flow = { kind: 'workflow', label: 'Workflow', stages, caption: project.story.heading };
-    return slides.length
-      ? [...slides, flow]
-      : [{ kind: 'overview', label: 'Overview', caption: 'Engineering overview', points }, flow];
+    const images = galleryData[project.id] || [];
+    const paths = window.PORTFOLIO_FLOWS?.[project.id] || [];
+    if (!paths.length) {
+      return images.length ? images : [{ kind: 'overview', label: 'Overview', caption: 'Engineering overview',
+        points: project.story.points }];
+    }
+    const flow = { kind: 'workflow', label: 'Workflow', caption: '', paths };
+    return images.length ? [...images, flow] : [flow];
   }
 
   function link(text, href) {
@@ -111,83 +109,151 @@
   }
 
   function workflow(slide, project) {
-    const panel = node('div', 'workflow-demo');
-    panel.dataset.project = project.id;
-    const stageControls = node('div', 'workflow-stages');
-    stageControls.setAttribute('role', 'group');
-    stageControls.setAttribute('aria-label', 'Workflow stages');
-    const output = node('div', 'workflow-output');
+    const panel = node('div', 'workflow-demo wireflow');
+    const top = node('div', 'wireflow-toolbar');
+    const paths = node('div', 'wireflow-paths');
+    paths.setAttribute('role', 'group');
+    paths.setAttribute('aria-label', 'Workflow paths');
+    const play = button('workflow-play', 'Play workflow');
+    const scope = node('p', 'wireflow-scope');
+    const track = node('ol', 'wireflow-track');
+    track.setAttribute('aria-label', 'Connected workflow steps');
+    const output = node('div', 'workflow-output wireflow-detail');
     output.setAttribute('aria-live', 'polite');
-    const control = button('workflow-play', 'Play workflow');
-    control.hidden = slide.stages.length < 2;
-    let index = 0;
+    output.setAttribute('aria-atomic', 'true');
+
+    let pathIndex = 0;
+    let stepIndex = 0;
+    let selectedBranch = -1;
     let timer;
+    let stepButtons = [];
+    let branchButtons = [];
+    const current = () => slide.paths[pathIndex];
 
     function stop() {
       if (timer) clearInterval(timer);
       timer = undefined;
-      control.textContent = 'Play workflow';
+      play.textContent = 'Play workflow';
     }
 
-    function render() {
-      const stage = slide.stages[index];
-      for (const [i, option] of [...stageControls.children].entries()) {
-        option.setAttribute('aria-pressed', String(index === i));
-        option.dataset.visited = String(i < index);
+    function select(index, branchIndex = -1) {
+      stepIndex = index;
+      selectedBranch = branchIndex;
+      for (const [i, control] of stepButtons.entries()) {
+        control.setAttribute('aria-pressed', String(i === stepIndex && selectedBranch === -1));
+        control.closest('li').dataset.active = String(i === stepIndex);
+        control.closest('li').dataset.passed = String(i < stepIndex);
       }
-      panel.style.setProperty('--stage-progress', `${(index + 1) / slide.stages.length * 100}%`);
-      const body = node('div', 'workflow-state');
-      const badge = node('p', 'workflow-kicker', stage.label);
-      const title = node('p', 'workflow-title', stage.title);
-      body.append(badge, title);
-      if (stage.facts.length) {
-        const facts = node('dl', 'workflow-facts');
-        for (const [name, value] of stage.facts) {
-          const group = node('div', 'workflow-fact');
-          group.append(node('dt', '', name), node('dd', '', value));
-          facts.append(group);
+      for (const [i, controls] of branchButtons.entries()) {
+        for (const [j, control] of controls.entries()) {
+          control.setAttribute('aria-pressed', String(i === stepIndex && j === selectedBranch));
         }
-        body.append(facts);
       }
-      const sample = demonstration(project, index);
-      const state = node('div', sample ? 'workflow-presentation has-demo' : 'workflow-presentation');
+      renderDetail();
+    }
+
+    function renderDetail() {
+      const item = current().steps[stepIndex];
+      const alternative = item.branches?.[selectedBranch];
+      const body = node('div', 'workflow-state');
+      body.append(
+        node('p', 'workflow-kicker', alternative ? `From ${item.label}` : item.kind),
+        node('p', 'workflow-title', alternative?.label || item.label),
+        node('p', 'wireflow-description', alternative?.detail || item.detail),
+      );
+      if (alternative?.target) {
+        const index = current().steps.findIndex(candidate => candidate.label === alternative.target);
+        if (index >= 0) {
+          const jump = button('wireflow-jump', `Go to ${alternative.target}`);
+          jump.addEventListener('click', () => {
+            select(index);
+            stepButtons[index].focus();
+          });
+          body.append(jump);
+        }
+      }
+      if (!alternative && item.output) {
+        const result = node('dl', 'wireflow-result');
+        result.append(node('dt', '', 'Result'), node('dd', '', item.output));
+        body.append(result);
+      }
+
+      const art = !alternative && Number.isInteger(item.visual) ? demonstration(project, item.visual) : null;
+      const state = node('div', art ? 'workflow-presentation has-demo' : 'workflow-presentation');
       state.append(body);
-      if (sample) state.append(sample);
+      if (art) state.append(art);
       output.replaceChildren(state);
     }
 
-    slide.stages.forEach((stage, i) => {
-      const option = button('workflow-stage', stage.label);
+    function renderPath() {
+      const active = current();
+      scope.textContent = active.scope;
+      track.style.setProperty('--wireflow-nodes', active.steps.length);
+      track.replaceChildren();
+      stepButtons = [];
+      branchButtons = [];
+      for (const [index, item] of active.steps.entries()) {
+        const entry = node('li', 'wireflow-entry');
+        const control = button('wireflow-step');
+        control.dataset.kind = item.kind.toLowerCase();
+        control.append(node('span', 'wireflow-step-type', item.kind), node('span', 'wireflow-step-name', item.label));
+        control.addEventListener('click', () => { stop(); select(index); });
+        stepButtons.push(control);
+        branchButtons.push([]);
+        entry.append(control);
+        if (item.branches?.length) {
+          const options = node('ul', 'wireflow-branches');
+          options.setAttribute('aria-label', `Alternate paths from ${item.label}`);
+          for (const [branchIndex, alternative] of item.branches.entries()) {
+            const branchEntry = node('li');
+            const option = button('wireflow-branch', alternative.label);
+            option.addEventListener('click', () => { stop(); select(index, branchIndex); });
+            branchButtons[index].push(option);
+            branchEntry.append(option);
+            options.append(branchEntry);
+          }
+          entry.append(options);
+        }
+        track.append(entry);
+      }
+      for (const [index, control] of [...paths.children].entries()) {
+        control.setAttribute('aria-pressed', String(index === pathIndex));
+      }
+      select(0);
+    }
+
+    slide.paths.forEach((path, index) => {
+      const option = button('wireflow-path', path.label);
       option.addEventListener('click', () => {
+        if (index === pathIndex) return;
         stop();
-        index = i;
-        render();
+        pathIndex = index;
+        renderPath();
       });
-      stageControls.append(option);
+      paths.append(option);
     });
 
-    control.addEventListener('click', () => {
+    play.addEventListener('click', () => {
       if (timer) {
         stop();
         return;
       }
       if (!canAnimate()) return;
-      index = 0;
-      control.textContent = 'Pause workflow';
-      render();
+      select(0);
+      play.textContent = 'Pause workflow';
       timer = setInterval(() => {
         if (!panel.isConnected || document.hidden || !canAnimate()) {
           stop();
           return;
         }
-        index += 1;
-        render();
-        if (index >= slide.stages.length - 1) stop();
-      }, 2300);
+        select(stepIndex + 1);
+        if (stepIndex >= current().steps.length - 1) stop();
+      }, 3000);
     });
 
-    panel.append(stageControls, output, control);
-    render();
+    top.append(paths, play);
+    panel.append(top, scope, track, output);
+    renderPath();
     return { visual: panel, stop };
   }
 
@@ -264,6 +330,7 @@
         frame.append(art(slide));
       }
       viewport.replaceChildren(frame);
+      caption.hidden = !slide.caption;
       caption.textContent = slide.caption;
       if (slide.credit) {
         const [name, source, license, licenseUrl] = slide.credit;
@@ -288,11 +355,12 @@
     previous.addEventListener('click', () => render(index - 1, -1));
     next.addEventListener('click', () => render(index + 1, 1));
     toolbar.append(previous, choices, next, location);
-    if (compact) gallery.append(viewport, toolbar, caption);
+    if (slides.length === 1) gallery.append(viewport, caption);
+    else if (compact) gallery.append(viewport, toolbar, caption);
     else gallery.append(toolbar, viewport, caption);
 
     gallery.addEventListener('keydown', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('.workflow-demo')) return;
+      if (slides.length < 2 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('.workflow-demo')) return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         const direction = event.key === 'ArrowLeft' ? -1 : 1;
@@ -300,7 +368,7 @@
       }
     });
     viewport.addEventListener('pointerdown', event => {
-      if (event.pointerType === 'touch' && event.isPrimary && !event.target.closest('button')) {
+      if (slides.length > 1 && event.pointerType === 'touch' && event.isPrimary && !event.target.closest('button')) {
         start = [event.clientX, event.clientY];
       }
     });

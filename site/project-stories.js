@@ -189,25 +189,6 @@ window.PORTFOLIO_STORIES = {
       ]
     ]
   },
-  "investment-wallet": {
-    "layout": "app",
-    "color": "#89c8bd",
-    "heading": "Reconcile the wallet ledger",
-    "points": [
-      [
-        "Deposit",
-        "Record a test deposit and check the available balance."
-      ],
-      [
-        "Allocate",
-        "Allocate the balance to test holdings using exact minor units."
-      ],
-      [
-        "Reconcile",
-        "Compare the activity feed with cash and holdings."
-      ]
-    ]
-  },
   "kynami": {
     "layout": "system",
     "color": "#acdb89",
@@ -262,25 +243,6 @@ window.PORTFOLIO_STORIES = {
       [
         "Environments",
         "Separate development, staging, and production entry points."
-      ]
-    ]
-  },
-  "fusion-torch": {
-    "layout": "system",
-    "color": "#f2d08c",
-    "heading": "Follow the native call",
-    "points": [
-      [
-        "Flutter",
-        "Tap the switch in the app interface."
-      ],
-      [
-        "Platform bridge",
-        "Call the native Kotlin implementation."
-      ],
-      [
-        "Android",
-        "Turn the device flashlight on or off."
       ]
     ]
   }

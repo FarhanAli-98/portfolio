@@ -258,18 +258,6 @@
       ],
     },
     {
-      id: 'investment-wallet',
-      title: 'Crescent Ledger',
-      category: 'Mobile',
-      status: 'Runnable project',
-      description: 'A Flutter investment wallet for tracking cash, holdings, and account activity.',
-      detail: 'Record test transactions and reconcile cash and holdings against the activity feed. The local ledger uses exact minor-unit amounts to keep balances consistent.',
-      stack: ['Flutter', 'Dart', 'Money modeling', 'Widget tests'],
-      image: null,
-      alt: '',
-      links: [{ label: 'Source & run instructions', url: source('projects/investment-wallet') }],
-    },
-    {
       id: 'kynami',
       title: 'Kynami · Recurring Donations',
       category: 'Mobile',
@@ -310,18 +298,6 @@
       image: null,
       alt: '',
       links: [{ label: 'GitHub source', url: 'https://github.com/FarhanAli-98/assessment' }],
-    },
-    {
-      id: 'fusion-torch',
-      title: 'Fusion · Flutter and Android Torch',
-      category: 'Mobile',
-      status: 'Public source project',
-      description: 'A Flutter app for controlling the Android flashlight.',
-      detail: 'The Flutter UI calls native Kotlin code to switch the device torch on and off.',
-      stack: ['Flutter', 'Dart', 'Kotlin', 'Android'],
-      image: null,
-      alt: '',
-      links: [{ label: 'GitHub source', url: 'https://github.com/FarhanAli-98/fusion' }],
     },
   ];
 })();
