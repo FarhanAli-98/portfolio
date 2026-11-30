@@ -665,6 +665,8 @@ html[data-motion="paused"] .card:hover, html[data-motion="paused"] .button:hover
 .gallery-overview-steps { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: .65rem 0 0; }
 .gallery-overview-steps li { padding: .35rem .52rem; border: 1px solid var(--line); border-radius: 5px; color: var(--project-color); }
 #project-dialog[data-gallery] .dialog-body { grid-template-columns: minmax(0, 1fr) minmax(0, .86fr); grid-template-areas: "intro intro" "image image" "story copy"; }
+#project-dialog .gallery-toolbar { margin: 0 0 .62rem; }
+#project-dialog .gallery-image[data-kind="evidence"] img { max-height: min(30rem, 50vh); }
 #project-dialog[data-gallery="Mobile"] .gallery-image[data-kind="portrait"] img { max-height: min(27rem, 56vh); }
 .project-grid .card[data-layout="review"] .media img { object-fit: cover; }
 .ml-grid .card:nth-child(4) .media img { object-position: center 68%; }

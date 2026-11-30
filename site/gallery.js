@@ -288,7 +288,8 @@
     previous.addEventListener('click', () => render(index - 1, -1));
     next.addEventListener('click', () => render(index + 1, 1));
     toolbar.append(previous, choices, next, location);
-    gallery.append(viewport, toolbar, caption);
+    if (compact) gallery.append(viewport, toolbar, caption);
+    else gallery.append(toolbar, viewport, caption);
 
     gallery.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('.workflow-demo')) return;
