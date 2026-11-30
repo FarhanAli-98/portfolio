@@ -1,19 +1,37 @@
 (() => {
-  const featured = ['quit-must', 'support-assistant', 'transaction-review'];
   const spotlightProjects = [
-    { id: 'visual-inspection', style: 'inspection', image: 'assets/parcel-study.webp', label: 'Visual Inspection' },
-    { id: 'quit-must', style: 'phone', image: 'https://play-lh.googleusercontent.com/tKOaq-XE76ozQPpB2eU3GChJCXBVQeTa9KE5VT6sEgC5EwyUJOPziXbk0JfEVLeNI25ixxugxeSacR6h1blP=w600-h1000', label: 'Quit Must' },
-    { id: 'sukuk-capital', style: 'phone', image: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b5/19/2a/b5192a5b-1ff7-803c-78a1-59efe08a2b94/66038ebf-d1dd-4f2e-b28a-d00ae812d82f_5_5_3.png/392x696bb.png', label: 'Sukuk Capital' },
-    { id: 'dispatch-ops', style: 'dispatch', label: 'Dispatch Desk' },
-  ];
-  const categories = ['All', 'AI & Data', 'Mobile', 'Web', 'Backend', 'Design'];
+  {
+    "id": "ml-crop",
+    "style": "crop",
+    "label": "Agriculture"
+  },
+  {
+    "id": "ml-energy",
+    "style": "energy",
+    "label": "Energy"
+  },
+  {
+    "id": "ml-traffic",
+    "style": "traffic",
+    "label": "Traffic signs"
+  },
+  {
+    "id": "ml-face",
+    "style": "face",
+    "label": "Facial recognition"
+  },
+  {
+    "id": "ml-fashion",
+    "style": "fashion",
+    "label": "Fashion"
+  }
+];
   const stories = window.PORTFOLIO_STORIES || {};
   const projects = (window.PORTFOLIO_PROJECTS || []).map(project => ({
     ...project,
     story: stories[project.id] || { layout: 'gallery', color: '#b6d2ff', heading: 'Project overview', points: [] },
-  })).sort((a, b) => priority(a) - priority(b));
+  }));
   const byId = new Map(projects.map(project => [project.id, project]));
-  const pageSize = 9;
   const categoriesWithPortraits = new Set(['sukuk-capital', 'entertainment', 'quit-must', 'bespokely']);
   const shapes = {
     Mobile: '<rect x="10" y="3" width="12" height="26" rx="3"/><path d="M13 7h6m-5 18h4"/>',
@@ -23,27 +41,9 @@
     Design: '<rect x="4" y="4" width="24" height="24" rx="3"/><path d="M4 12h24M13 12v16"/>'
   };
 
-  const grid = document.querySelector('#project-grid');
-  const search = document.querySelector('#project-search');
-  const filters = document.querySelector('#project-filters');
-  const count = document.querySelector('#project-count');
-  const more = document.querySelector('#show-more');
-  const empty = document.querySelector('#project-empty');
   const dialog = document.querySelector('#project-dialog');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let category = 'All';
-  let limit = pageSize;
   let lastTrigger = null;
-
-  function hasCategory(project, name) {
-    return project.category === name || (project.relatedCategories || []).includes(name);
-  }
-
-  function priority(project) {
-    const position = featured.indexOf(project.id);
-    if (position !== -1) return position;
-    return featured.length + Number(!hasCategory(project, 'AI & Data'));
-  }
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -95,6 +95,7 @@
     return {
       'Published app': 'View app',
       'Runnable demo': 'Explore demo',
+      'Runnable project': 'Explore project',
       'Design prototype': 'View prototype',
       'Proposed concept': 'View concept',
       'Production case study': 'Read case study',
@@ -127,14 +128,8 @@
     return card;
   }
 
-  function makeSpotlightVisual(project, item) {
+  function makeSpotlightVisual(project) {
     const visual = element('div', 'spotlight-visual');
-    if (item.image) {
-      const offscreen = artwork(item.image, '', true);
-      offscreen.className = item.style === 'inspection' ? 'spotlight-photo' : 'spotlight-secondary';
-      offscreen.addEventListener('error', () => offscreen.remove(), { once: true });
-      visual.append(offscreen);
-    }
     const main = artwork(project.image, project.alt, true);
     main.className = 'spotlight-screen';
     main.addEventListener('error', () => main.replaceWith(makeMedia(project)), { once: true });
@@ -162,11 +157,11 @@
       open.setAttribute('aria-haspopup', 'dialog');
       open.addEventListener('click', () => openProject(project, open));
       const actions = element('div', 'spotlight-actions');
-      const source = project.links.find(link => link.label === 'Source & setup');
+      const source = project.links.find(link => link.label === 'View source');
       actions.append(open);
       if (source) actions.append(externalLink('View source', source.url, false));
       copy.append(meta, title, element('p', 'spotlight-description', project.description), actions);
-      panel.replaceChildren(copy, makeSpotlightVisual(project, item));
+      panel.replaceChildren(copy, makeSpotlightVisual(project));
     }
 
     items.forEach(item => {
@@ -181,38 +176,6 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => section.classList.toggle('in-view', entry.isIntersecting)).observe(panel);
     }
-  }
-
-  function renderProjects(expand = false) {
-    const query = search.value.trim().toLowerCase();
-    const matching = projects.filter(project => {
-      const text = [project.title, project.category, ...(project.relatedCategories || []), project.status, project.description, ...project.stack].join(' ').toLowerCase();
-      return (category === 'All' || hasCategory(project, category)) && text.includes(query);
-    });
-    const previous = expand ? grid.children.length : 0;
-    const visible = matching.slice(0, limit);
-    const cards = visible.slice(previous).map((project, index) => {
-      const card = makeCard(project);
-      card.classList.add('catalog-enter');
-      card.style.setProperty('--entry-delay', `${Math.min(index, 5) * 42}ms`);
-      return card;
-    });
-    if (expand) grid.append(...cards);
-    else grid.replaceChildren(...cards);
-    const total = matching.length;
-    count.textContent = total === 1 ? '1 project' : `${total} projects`;
-    empty.hidden = total > 0;
-    const remaining = total - visible.length;
-    more.hidden = remaining === 0;
-    if (remaining > 0) more.textContent = `Show ${Math.min(pageSize, remaining)} more projects`;
-    if (expand) cards[0]?.querySelector('button').focus({ preventScroll: true });
-  }
-
-  function selectCategory(next, button) {
-    category = next;
-    limit = pageSize;
-    for (const item of filters.children) item.setAttribute('aria-pressed', String(item === button));
-    renderProjects();
   }
 
   function setProjectUrl(id) {
@@ -243,7 +206,7 @@
     const links = project.links.map(({ label, url }, index) => externalLink(label, url, index === 0));
     dialog.querySelector('#dialog-links').replaceChildren(...links);
     setProjectUrl(project.id);
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     document.body.classList.add('dialog-open');
   }
@@ -265,22 +228,10 @@
 
   if (projects.length) {
     showSpotlight();
-    for (const name of categories) {
-      const button = element('button', 'filter', name);
-      button.type = 'button';
-      button.setAttribute('aria-pressed', String(name === category));
-      button.addEventListener('click', () => selectCategory(name, button));
-      filters.append(button);
+    for (const [category, id] of [['AI & Data', 'ai-grid'], ['Mobile', 'mobile-grid']]) {
+      const cards = projects.filter(project => project.category === category).map(makeCard);
+      document.querySelector(`#${id}`).replaceChildren(...cards);
     }
-    search.addEventListener('input', () => {
-      limit = pageSize;
-      renderProjects();
-    });
-    more.addEventListener('click', () => {
-      limit += pageSize;
-      renderProjects(true);
-    });
-    renderProjects();
     const linkedProject = byId.get(new URL(window.location.href).searchParams.get('project'));
     if (linkedProject) openProject(linkedProject);
   }

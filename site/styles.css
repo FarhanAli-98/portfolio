@@ -611,3 +611,29 @@ html[data-motion="running"] .spotlight.in-view .spotlight-screen { animation: sp
   #project-dialog[data-layout="workflow"] .story-points,
   #project-dialog[data-layout="analysis"] .story-points { grid-template-columns: 1fr; }
 }
+
+/* Keep models and mobile work in separate, always-visible groups. */
+.ml-grid { margin-top: 1.3rem; }
+.mobile-section { padding-top: 1.2rem; }
+.spotlight-options { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.spotlight-panel:is([data-visual="crop"], [data-visual="energy"], [data-visual="traffic"], [data-visual="face"], [data-visual="fashion"]) .spotlight-screen {
+  top: 50%; left: 8%; width: 85%; margin-top: 0;
+  transform: translateY(-50%) rotateZ(var(--rz)) rotateY(var(--ry)) rotateX(var(--rx));
+}
+.spotlight-panel[data-visual="energy"] .spotlight-screen { --rz: 2deg; --ry: -9deg; }
+.spotlight-panel[data-visual="traffic"] .spotlight-screen { --rz: -1deg; --ry: 2deg; --rx: 0deg; }
+.spotlight-panel[data-visual="face"] .spotlight-screen { --rz: 3deg; --ry: 11deg; }
+.spotlight-panel[data-visual="fashion"] .spotlight-screen { --rz: -2deg; --ry: -9deg; }
+.ml-grid .card .media { aspect-ratio: 1.67; }
+.ml-grid .card .media img { width: 100%; height: 100%; padding: 0; object-fit: cover; }
+@media (max-width: 660px) {
+  .spotlight-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spotlight-option:last-child { grid-column: span 2; }
+  .spotlight-panel .spotlight-visual { min-height: 245px; }
+  .spotlight-panel:is([data-visual="crop"], [data-visual="energy"], [data-visual="traffic"], [data-visual="face"], [data-visual="fashion"]) .spotlight-screen {
+    max-height: 91%; width: 88%; left: 6%; object-fit: contain;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-copy, .spotlight-screen { animation: none !important; }
+}

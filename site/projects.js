@@ -4,10 +4,178 @@
   const source = (path) => `${repository}/tree/main/${path}`;
   const document = (path) => `${repository}/blob/main/${path}`;
   const projectImage = (path) => `${raw}/${path}`;
-  const figure = (filename) => projectImage(`docs/research/figures/${filename}`);
-  const prototype = (filename) => projectImage(`docs/research/prototypes/${filename}`);
-
   window.PORTFOLIO_PROJECTS = [
+    {
+      "id": "ml-crop",
+      "title": "Predictive Modeling for Agriculture",
+      "category": "AI & Data",
+      "status": "Runnable project",
+      "description": "Forecast next year’s cereal yield from past harvests across 24 countries.",
+      "detail": "A Ridge model estimates yield by country in kilograms per hectare. It uses five years of production history and shows a range calibrated against earlier forecast errors.",
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "World Bank",
+        "Time-series evaluation"
+      ],
+      "image": "assets/ml/crop-cover.webp",
+      "alt": "Pakistan’s observed and forecast cereal yields, with an uncertainty band",
+      "links": [
+        {
+          "label": "Run locally",
+          "url": "https://github.com/FarhanAli-98/medic/tree/main/projects/applied-ml#run-locally"
+        },
+        {
+          "label": "Read the project",
+          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/docs/agriculture.md"
+        },
+        {
+          "label": "View source",
+          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/ml_suite/forecast.py"
+        },
+        {
+          "label": "Model and holdout",
+          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/models/crop.json"
+        }
+      ]
+    },
+    {
+      "id": "ml-energy",
+      "title": "Energy Consumption Prediction",
+      "category": "AI & Data",
+      "status": "Runnable project",
+      "description": "Estimate the next hour of household appliance demand from recent readings.",
+      "detail": "The model combines usage lags, the hour of day, day of week, and prior temperatures. The demo lets you change inputs and compare the forecast with historical examples.",
+      "stack": [
+        "Python",
+        "pandas",
+        "Ridge regression",
+        "UCI Energy"
+      ],
+      "image": "assets/ml/energy-cover.webp",
+      "alt": "Predicted and measured appliance usage over 48 holdout hours",
+      "links": [
+        {
+          "label": "Run locally",
+          "url": "https://github.com/FarhanAli-98/medic/tree/main/projects/applied-ml#run-locally"
+        },
+        {
+          "label": "Read the project",
+          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/docs/energy.md"
+        },
+        {
+          "label": "View source",
+          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/ml_suite/forecast.py"
+        },
+        {
+          "label": "Model and holdout",
+          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/models/energy.json"
+        }
+      ]
+    },
+    {
+      "id": "ml-traffic",
+      "title": "Traffic Sign Detection",
+      "category": "AI & Data",
+      "status": "Runnable project",
+      "description": "Find signs in full road images and draw boxes around the model’s detections.",
+      "detail": "A PyTorch CNN learns locations and four families of German traffic signs. The exported ONNX model runs locally on a sample scene or a JPG, PNG, or WebP you upload.",
+      "stack": [
+        "PyTorch",
+        "CNN",
+        "ONNX",
+        "Computer vision"
+      ],
+      "image": "assets/ml/traffic-cover.webp",
+      "alt": "German road scene with traffic sign detections drawn by the model",
+      "links": [
+        {
+          "label": "Run locally",
+          "url": "https://github.com/FarhanAli-98/medic/tree/main/projects/applied-ml#run-locally"
+        },
+        {
+          "label": "Read the project",
+          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/docs/traffic.md"
+        },
+        {
+          "label": "View source",
+          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/ml_suite/traffic.py"
+        },
+        {
+          "label": "ONNX model",
+          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/models/traffic.onnx"
+        }
+      ]
+    },
+    {
+      "id": "ml-face",
+      "title": "Facial Recognition with Supervised Learning",
+      "category": "AI & Data",
+      "status": "Runnable project",
+      "description": "Train a local gallery from labeled photos, then check a new photo for a match.",
+      "detail": "YuNet and SFace detect and encode a consenting face. A supervised nearest-centroid gallery compares it with enrolled profiles and can return an unknown result.",
+      "stack": [
+        "OpenCV",
+        "YuNet",
+        "SFace",
+        "ONNX",
+        "SQLite"
+      ],
+      "image": "assets/ml/face-cover.webp",
+      "alt": "Local recognition flow from facial landmarks to an enrolled label or unknown",
+      "links": [
+        {
+          "label": "Run locally",
+          "url": "https://github.com/FarhanAli-98/medic/tree/main/projects/applied-ml#run-locally"
+        },
+        {
+          "label": "Read the project",
+          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/docs/face.md"
+        },
+        {
+          "label": "View source",
+          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/ml_suite/face.py"
+        },
+        {
+          "label": "Encoder weights",
+          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/models/sface.onnx"
+        }
+      ]
+    },
+    {
+      "id": "ml-fashion",
+      "title": "H&M Personalized Fashion Recommendations",
+      "category": "AI & Data",
+      "status": "Runnable project",
+      "description": "Turn a few catalog selections into a ranked list learned from shopping patterns.",
+      "detail": "The public model learns from licensed UCI apparel and accessory transactions. A local adapter trains the same pipeline with the official H&M Kaggle files once you have authorized access.",
+      "stack": [
+        "Python",
+        "SciPy sparse matrices",
+        "Collaborative filtering",
+        "Top-K evaluation"
+      ],
+      "image": "assets/ml/fashion-cover.webp",
+      "alt": "Ranked fashion and accessory suggestions from real UCI purchases",
+      "links": [
+        {
+          "label": "Run locally",
+          "url": "https://github.com/FarhanAli-98/medic/tree/main/projects/applied-ml#run-locally"
+        },
+        {
+          "label": "Read the project",
+          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/docs/fashion.md"
+        },
+        {
+          "label": "View source",
+          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/ml_suite/fashion.py"
+        },
+        {
+          "label": "Public demo model",
+          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/models/fashion.json"
+        }
+      ]
+    },
     {
       id: 'sukuk-capital',
       title: 'Sukuk Capital',
@@ -23,33 +191,6 @@
         { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.sukuk.live' },
         { label: 'Case study', url: document('docs/case-studies.md#sukuk-capital--investment-app-and-release-engineering') },
       ],
-    },
-    {
-      id: 'retaildesk',
-      title: 'RetailDesk',
-      category: 'Web',
-      status: 'Live project',
-      description: 'A web app for inventory, checkout, and daily shop operations.',
-      detail: 'Explore the live RetailDesk workspace for common shop tasks, from reviewing stock to ringing up a sale.',
-      stack: ['Web app', 'Inventory', 'Checkout'],
-      image: null,
-      alt: '',
-      links: [
-        { label: 'Open RetailDesk', url: 'https://retail-desk-pk.netlify.app/' },
-        { label: 'Windows releases', url: 'https://github.com/FarhanAli-98/retail-desk-releases' },
-      ],
-    },
-    {
-      id: 'dispatch-ops',
-      title: 'Dispatch Desk',
-      category: 'Web',
-      status: 'Runnable demo',
-      description: 'A dispatch queue for driver assignment, pickup, and delivery confirmation.',
-      detail: 'Run a synthetic order through its lifecycle, confirm the handoff with a recipient code, or reopen a failed delivery. SQLite records each status update and its audit entry in one transaction.',
-      stack: ['Python', 'SQLite', 'HTML', 'CSS'],
-      image: projectImage('docs/previews/dispatch-ops.jpg'),
-      alt: 'Dispatch Desk delivery queue and selected delivery confirmation workflow',
-      links: [{ label: 'Source & run instructions', url: source('projects/dispatch-ops') }],
     },
     {
       id: 'entertainment',
@@ -71,7 +212,6 @@
       id: 'quit-must',
       title: 'Quit Must',
       category: 'Mobile',
-      relatedCategories: ['AI & Data'],
       status: 'Published app',
       description: 'An Android app that integrates on-device image classification into content filtering.',
       detail: 'I integrated model outputs into Flutter screens and supported real-time predictions and background processing. The app is listed on Google Play as Quit Adult Content.',
@@ -101,33 +241,6 @@
       ],
     },
     {
-      id: 'vaulta',
-      title: 'Vaulta',
-      category: 'Web',
-      status: 'Live project',
-      description: 'A live product site for a cross-platform download manager.',
-      detail: 'The product site introduces Vaulta and presents the download manager to prospective users.',
-      stack: ['Product site', 'Download manager'],
-      image: null,
-      alt: '',
-      links: [
-        { label: 'Open Vaulta', url: 'https://nomixee.github.io/vaulta/' },
-        { label: 'Landing page source', url: 'https://github.com/Nomixee/vaulta/blob/main/index.html' },
-      ],
-    },
-    {
-      id: 'grant-cms',
-      title: 'Grant Desk',
-      category: 'Web',
-      status: 'Runnable demo',
-      description: 'A small editorial CMS for grants with draft review and legacy URL redirects.',
-      detail: 'Import a fictional grant, review and publish the draft, and confirm that the legacy link still reaches the published page.',
-      stack: ['Node.js', 'JavaScript', 'HTML', 'CSS'],
-      image: projectImage('docs/previews/grant-cms.jpg'),
-      alt: 'Grant Desk content library with publishing status and legacy redirects',
-      links: [{ label: 'Source & run instructions', url: source('projects/grant-cms') }],
-    },
-    {
       id: 'investment-wallet',
       title: 'Crescent Ledger',
       category: 'Mobile',
@@ -140,45 +253,9 @@
       links: [{ label: 'Source & run instructions', url: source('projects/investment-wallet') }],
     },
     {
-      id: 'giving-ops',
-      title: 'Giving Ops',
-      category: 'Backend',
-      status: 'Runnable demo',
-      description: 'A recurring donation scheduler with simulated payment retries and recovery.',
-      detail: 'Advance the demo clock, trigger a fictional gateway failure, and rerun a cycle to inspect the results. Stable receipt keys prevent duplicate charges in the simulated flow.',
-      stack: ['TypeScript', 'Node.js', 'SQLite', 'Idempotency'],
-      image: projectImage('docs/previews/giving-ops.jpg'),
-      alt: 'Giving Ops gift ledger showing settled donations, scheduled retries, and payment outcomes',
-      links: [{ label: 'Source & run instructions', url: source('projects/giving-ops') }],
-    },
-    {
-      id: 'transaction-review',
-      title: 'Transaction Review Lab',
-      category: 'AI & Data',
-      status: 'Runnable demo',
-      description: 'A review model and ranked investigation queue using generated wallet activity.',
-      detail: 'Train on simulated wallet transactions and evaluate on a later time window. Inspect the feature contributions behind a score and compare review thresholds.',
-      stack: ['Python', 'NumPy', 'scikit-learn', 'Model evaluation'],
-      image: 'assets/transaction-review-preview.webp',
-      alt: 'Synthetic transaction review results showing a sample score, four feature contributions, and held-out queue metrics',
-      links: [{ label: 'Source & run instructions', url: source('projects/transaction-review') }],
-    },
-    {
-      id: 'support-assistant',
-      title: 'Harborline Help Desk',
-      category: 'AI & Data',
-      status: 'Runnable demo',
-      description: 'An offline support assistant that quotes and links to its help articles.',
-      detail: 'Ask about a fictional bank transfer, donation receipt, or support request. BM25 ranks the underlying passages, and weak or ambiguous matches trigger clarification.',
-      stack: ['Python', 'BM25', 'Extractive answers', 'HTML/CSS'],
-      image: 'assets/harborline-preview.webp',
-      alt: 'Harborline local demo preview showing a donation receipt question, its answer, and the cited help article',
-      links: [{ label: 'Source & run instructions', url: source('projects/support-assistant') }],
-    },
-    {
       id: 'kynami',
       title: 'Kynami · Recurring Donations',
-      category: 'Backend',
+      category: 'Mobile',
       status: 'Production case study',
       description: 'Mobile donation and subscription features supported by scheduled backend work.',
       detail: 'I developed donation and recurring subscription workflows and implemented scheduled processing that connected payment events to subscription records.',
@@ -228,247 +305,6 @@
       image: null,
       alt: '',
       links: [{ label: 'GitHub source', url: 'https://github.com/FarhanAli-98/fusion' }],
-    },
-    {
-      id: 'agent-control-room',
-      title: 'Agent Control Room',
-      category: 'Design',
-      status: 'Proposed concept',
-      description: 'A desktop concept for reviewing agent runs and approving individual actions.',
-      detail: 'A reviewer would see which step is waiting, what evidence supports the next action, and where it would run. A timestamped event trace would record the decision. The mockup uses synthetic runs.',
-      stack: ['Desktop UI', 'Human review', 'Audit trail'],
-      image: figure('agent-control-room.jpg'),
-      alt: 'Desktop concept with an agent run list, approval queue, and timestamped event trace',
-      links: [{ label: 'Concept notes', url: document('docs/research/interface-concepts/agent-control-room.md') }],
-    },
-    {
-      id: 'distributed-systems',
-      title: 'Distributed Systems Dashboard',
-      category: 'Design',
-      status: 'Proposed concept',
-      description: 'A read-only desktop concept for service dependencies, incidents, and deployments.',
-      detail: 'An engineer would inspect a service topology, error budget, latency, and release timeline, then open a representative trace to identify where a request slowed down.',
-      stack: ['Desktop UI', 'Observability', 'Service topology', 'SLOs'],
-      image: figure('distributed-systems.jpg'),
-      alt: 'Desktop concept with service topology, SLO and latency panels, and a deployment timeline',
-      links: [{ label: 'Concept notes', url: document('docs/research/interface-concepts/distributed-systems.md') }],
-    },
-    {
-      id: 'investment-portfolio',
-      title: 'Investment Portfolio',
-      category: 'Design',
-      status: 'Proposed concept',
-      description: 'An iPhone concept for portfolio performance, cash, position detail, and allocation.',
-      detail: 'The proposed interface keeps dates and valuation timestamps visible, separates available cash from holdings, and labels gains or losses in text. All balances and prices are simulated.',
-      stack: ['iPhone UI', 'Portfolio visualization', 'Accessibility'],
-      image: figure('investment-portfolio.jpg'),
-      alt: 'Two iPhone concepts with a sample portfolio value, allocation, and holding details',
-      links: [{ label: 'Concept notes', url: document('docs/research/interface-concepts/investment-portfolio.md') }],
-    },
-    {
-      id: 'user-access',
-      title: 'User Access Dashboard',
-      category: 'Design',
-      status: 'Proposed concept',
-      description: 'A team access dashboard for role changes, SSO, pending invites, and audit history.',
-      detail: 'A preview would show effective permissions before an administrator changes a role or sends an invitation. The audit history would record who changed which permissions and when.',
-      stack: ['Desktop UI', 'Roles and permissions', 'SSO', 'Audit trail'],
-      image: figure('user-access.jpg'),
-      alt: 'Desktop concept with team roster, role assignments, SSO status, and an audit panel',
-      links: [{ label: 'Concept notes', url: document('docs/research/interface-concepts/user-access.md') }],
-    },
-    {
-      id: 'policy-qa',
-      title: 'Policy and Procedure Q&A',
-      category: 'AI & Data',
-      status: 'Design prototype',
-      description: 'A proposed internal policy assistant with permission-aware citations.',
-      detail: 'Retrieve the applicable handbook passage by access group, location, and effective date. The proposed evaluation would check citations against labeled policies, including conflicting versions and restricted passages.',
-      stack: ['Hybrid retrieval', 'Document permissions', 'Citations'],
-      image: prototype('policy-qa.webp'),
-      alt: "Policy Desk prototype with a travel-policy question, a suggested answer, and cited handbook passages.",
-      links: [
-        { label: 'Full-size prototype', url: prototype('policy-qa.webp') },
-        { label: 'Sample data', url: document('docs/research/prototypes/policy-qa.json') },
-        { label: 'Project brief', url: document('docs/research/ai/policy-qa.md') },
-      ],
-    },
-    {
-      id: 'visual-inspection',
-      title: 'Visual Inspection for Returns',
-      category: 'AI & Data',
-      status: 'Runnable demo',
-      description: 'A local workspace for reviewing return photos and recording a decision.',
-      detail: 'Start with the sample parcel, or upload your own photos. The optional OpenAI vision adapter describes visible evidence. A reviewer makes and records the decision in SQLite.',
-      stack: ['Python', 'Flask', 'SQLite', 'OpenAI vision'],
-      image: prototype('visual-inspection.webp'),
-      alt: "Returns inspection prototype with a photographic damaged parcel, outlined corner damage, and a pending review decision.",
-      links: [
-        { label: 'Source & setup', url: source('projects/visual-inspection') },
-        { label: 'Full-size design preview', url: prototype('visual-inspection.webp') },
-        { label: 'Sample data', url: document('docs/research/prototypes/visual-inspection.json') },
-        { label: 'Project brief', url: document('docs/research/ai/visual-inspection.md') },
-      ],
-    },
-    {
-      id: 'incident-triage',
-      title: 'Incident Triage Copilot',
-      category: 'AI & Data',
-      status: 'Design prototype',
-      description: 'A proposed evidence timeline for on-call responders assessing service alerts.',
-      detail: 'Group synthetic alerts with deployments and telemetry, cite the relevant runbook, and let engineers confirm severity and routing. Compare evidence quality and triage time against a threshold baseline.',
-      stack: ['Event correlation', 'Runbook retrieval', 'Observability', 'Human review'],
-      image: prototype('incident-triage.webp'),
-      alt: "Incident desk prototype with a checkout latency chart and a timestamped deployment, alert, and review timeline.",
-      links: [
-        { label: 'Full-size prototype', url: prototype('incident-triage.webp') },
-        { label: 'Sample data', url: document('docs/research/prototypes/incident-triage.json') },
-        { label: 'Project brief', url: document('docs/research/ai/incident-triage.md') },
-      ],
-    },
-    {
-      id: 'voice-intake',
-      title: 'Multilingual Voice Intake',
-      category: 'AI & Data',
-      status: 'Design prototype',
-      description: 'A proposed intake flow that turns multilingual calls into editable support requests.',
-      detail: 'Transcribe English and Urdu speech with timestamps, extract ticket fields, and flag uncertain names or reference numbers for a reviewer to confirm. Test with unseen speakers and scripts.',
-      stack: ['Speech recognition', 'Field extraction', 'English and Urdu', 'Human review'],
-      image: prototype('voice-intake.webp'),
-      alt: "Voice intake interface with a sample waveform, English and Urdu transcript segments, and an editable ticket draft.",
-      links: [
-        { label: 'Full-size prototype', url: prototype('voice-intake.webp') },
-        { label: 'Sample data', url: document('docs/research/prototypes/voice-intake.json') },
-        { label: 'Project brief', url: document('docs/research/ai/voice-intake.md') },
-      ],
-    },
-    {
-      id: 'delivery-eta',
-      title: 'Delivery ETA with Prediction Intervals',
-      category: 'AI & Data',
-      status: 'Design prototype',
-      description: 'A proposed ETA model that shows dispatchers how much delivery time may vary.',
-      detail: 'Use synthetic assignment-time features and compare a historical baseline with quantile regressors and conformal calibration. Evaluate both interval coverage and width on later routes.',
-      stack: ['Quantile regression', 'Conformal calibration', 'Time-ordered evaluation'],
-      image: prototype('delivery-eta.webp'),
-      alt: "Dispatch prototype with a fictional route map, a point ETA, and arrival intervals for three sample orders.",
-      links: [
-        { label: 'Full-size prototype', url: prototype('delivery-eta.webp') },
-        { label: 'Sample data', url: document('docs/research/prototypes/delivery-eta.json') },
-        { label: 'Project brief', url: document('docs/research/ml/delivery-eta.md') },
-      ],
-    },
-    {
-      id: 'nearby-offers',
-      title: 'Nearby Offers Recommender',
-      category: 'AI & Data',
-      status: 'Design prototype',
-      description: 'A proposed ranking system for offers that are nearby, active, and relevant.',
-      detail: 'Filter a synthetic catalog by radius and offer availability before ranking. Compare relevance to a distance-only baseline and report results for new and returning users separately.',
-      stack: ['Geo filtering', 'Ranking', 'Cold start', 'NDCG'],
-      image: prototype('nearby-offers.webp'),
-      alt: "Offers workspace with three ranked sample deals, distance tags, and a fictional neighborhood map.",
-      links: [
-        { label: 'Full-size prototype', url: prototype('nearby-offers.webp') },
-        { label: 'Sample data', url: document('docs/research/prototypes/nearby-offers.json') },
-        { label: 'Project brief', url: document('docs/research/ml/nearby-offers.md') },
-      ],
-    },
-    {
-      id: 'inventory-forecast',
-      title: 'Inventory Demand Forecasting',
-      category: 'AI & Data',
-      status: 'Design prototype',
-      description: 'A proposed seven-day sales forecast and replenishment worksheet for retailers.',
-      detail: 'Use a public M5 data slice to compare seasonal and quantile forecasts in rolling backtests. Use a separate synthetic inventory scenario to account for stockouts and lead times.',
-      stack: ['Time-series forecasting', 'M5 data', 'Rolling backtest', 'Quantile loss'],
-      image: prototype('inventory-forecast.webp'),
-      alt: "Inventory prototype with a seven-day demand band and a replenishment calculation connected to stock and inbound units.",
-      links: [
-        { label: 'Full-size prototype', url: prototype('inventory-forecast.webp') },
-        { label: 'Sample data', url: document('docs/research/prototypes/inventory-forecast.json') },
-        { label: 'Project brief', url: document('docs/research/ml/inventory-forecast.md') },
-      ],
-    },
-    {
-      id: 'edge-classification',
-      title: 'On-Device Content Classification',
-      category: 'AI & Data',
-      status: 'Design prototype',
-      description: 'A proposed offline article classifier with an option to defer uncertain predictions.',
-      detail: 'Compare a text baseline with an integer-quantized model on AG News. The proposed Android benchmark measures accuracy, download size, peak memory, and latency.',
-      stack: ['Text classification', 'Quantization', 'Android benchmark', 'Abstention'],
-      image: prototype('edge-classification.webp'),
-      alt: "Edge classifier prototype with an offline phone view, four category scores, and a review threshold.",
-      links: [
-        { label: 'Full-size prototype', url: prototype('edge-classification.webp') },
-        { label: 'Sample data', url: document('docs/research/prototypes/edge-classification.json') },
-        { label: 'Project brief', url: document('docs/research/ml/edge-classification.md') },
-      ],
-    },
-    {
-      id: 'rollout-experiment',
-      title: 'Feature Rollout Experiment',
-      category: 'AI & Data',
-      status: 'Design prototype',
-      description: 'A proposed A/B test for a setup checklist and seven-day account activation.',
-      detail: 'Measure activation on all assigned accounts, check assignment and event quality, and interpret gains alongside abandonment and errors. The first deliverable would be a launch decision memo.',
-      stack: ['A/B testing', 'Product analytics', 'Activation', 'Release guardrails'],
-      image: prototype('rollout-experiment.webp'),
-      alt: "Rollout analysis with control and treatment activation bars, an uncertainty estimate, and release guardrails.",
-      links: [
-        { label: 'Full-size prototype', url: prototype('rollout-experiment.webp') },
-        { label: 'Sample data', url: document('docs/research/prototypes/rollout-experiment.json') },
-        { label: 'Project brief', url: document('docs/research/data-science/rollout-experiment.md') },
-      ],
-    },
-    {
-      id: 'subscription-cohorts',
-      title: 'Subscription Cohort and Revenue Analysis',
-      category: 'AI & Data',
-      status: 'Design prototype',
-      description: 'A proposed cohort study of subscriber retention and recurring revenue changes.',
-      detail: 'Align subscribers by tenure, reconcile a recurring-revenue bridge, and distinguish voluntary cancellations from payment failures. Start with a generated dataset of 18 cohorts.',
-      stack: ['Cohort analysis', 'Recurring revenue', 'Retention', 'Billing reconciliation'],
-      image: prototype('subscription-cohorts.webp'),
-      alt: "Revenue prototype with a six-cohort retention heatmap and a reconciled monthly recurring revenue bridge.",
-      links: [
-        { label: 'Full-size prototype', url: prototype('subscription-cohorts.webp') },
-        { label: 'Sample data', url: document('docs/research/prototypes/subscription-cohorts.json') },
-        { label: 'Project brief', url: document('docs/research/data-science/subscription-cohorts.md') },
-      ],
-    },
-    {
-      id: 'mobility-access',
-      title: 'Transit Accessibility Analysis',
-      category: 'AI & Data',
-      status: 'Design prototype',
-      description: 'A proposed comparison of bus timetable changes for access to primary care clinics.',
-      detail: 'Use public schedules and population data to compare an earlier first bus with a timed transfer. A corridor map would show which residents gain or lose 45-minute access.',
-      stack: ['GTFS', 'Travel-time modeling', 'Geospatial analysis', 'Sensitivity testing'],
-      image: prototype('mobility-access.webp'),
-      alt: "Planning prototype with a fictional transit coverage map and three timetable scenarios for clinic access.",
-      links: [
-        { label: 'Full-size prototype', url: prototype('mobility-access.webp') },
-        { label: 'Sample data', url: document('docs/research/prototypes/mobility-access.json') },
-        { label: 'Project brief', url: document('docs/research/data-science/mobility-access.md') },
-      ],
-    },
-    {
-      id: 'marketplace-liquidity',
-      title: 'Marketplace Liquidity Analysis',
-      category: 'AI & Data',
-      status: 'Design prototype',
-      description: 'A proposed analysis of where viable local marketplace requests stop converting.',
-      detail: 'Track qualified provider availability, responses, and completed bookings by zone and hour. The proposed analysis would reconcile request events and identify one constraint to test.',
-      stack: ['Marketplace analytics', 'Funnel analysis', 'Event reconciliation'],
-      image: prototype('marketplace-liquidity.webp'),
-      alt: "Marketplace workspace with a request funnel and completed booking rates for four fictional zones.",
-      links: [
-        { label: 'Full-size prototype', url: prototype('marketplace-liquidity.webp') },
-        { label: 'Sample data', url: document('docs/research/prototypes/marketplace-liquidity.json') },
-        { label: 'Project brief', url: document('docs/research/data-science/marketplace-liquidity.md') },
-      ],
     },
   ];
 })();
