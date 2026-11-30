@@ -241,6 +241,23 @@
       ],
     },
     {
+      id: 'letterbird',
+      title: 'Letterbird',
+      category: 'Mobile',
+      status: 'Published app',
+      description: 'A pen-pal app for writing letters and postcards that arrive after a delivery delay.',
+      detail: 'Letterbird pairs pen pals by language and interests. Writers can personalize their letters with paper, stamps, and envelopes. Slow Things publishes Letterbird for iOS, Android, and the web.',
+      stack: ['iOS', 'Android', 'Web'],
+      image: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7a/2f/69/7a2f694c-4b2e-e321-dc88-9da3adc0ecb3/01-postbox.png/320x480bb.jpg',
+      alt: 'Official Letterbird screenshot showing the postbox',
+      links: [
+        { label: 'Product site', url: 'https://letterbird.app/' },
+        { label: 'App Store', url: 'https://apps.apple.com/us/app/letterbird-pen-pal-letters/id1636700830' },
+        { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.letterbird.prod' },
+        { label: 'Open on the web', url: 'https://web.letterbird.app/' },
+      ],
+    },
+    {
       id: 'investment-wallet',
       title: 'Crescent Ledger',
       category: 'Mobile',

@@ -170,6 +170,25 @@ window.PORTFOLIO_STORIES = {
       ]
     ]
   },
+  "letterbird": {
+    "layout": "app",
+    "color": "#e5bc8b",
+    "heading": "From writing to delivery",
+    "points": [
+      [
+        "Write",
+        "Choose a pen pal, then write a letter or pick a postcard."
+      ],
+      [
+        "Send",
+        "Choose an envelope and stamp. The letter arrives after a delivery delay."
+      ],
+      [
+        "Collect",
+        "Save stamps and see where your letters have traveled on the mail map."
+      ]
+    ]
+  },
   "investment-wallet": {
     "layout": "app",
     "color": "#89c8bd",

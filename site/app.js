@@ -32,7 +32,6 @@
     story: stories[project.id] || { layout: 'gallery', color: '#b6d2ff', heading: 'Project overview', points: [] },
   }));
   const byId = new Map(projects.map(project => [project.id, project]));
-  const categoriesWithPortraits = new Set(['sukuk-capital', 'entertainment', 'quit-must', 'bespokely']);
   const shapes = {
     Mobile: '<rect x="10" y="3" width="12" height="26" rx="3"/><path d="M13 7h6m-5 18h4"/>',
     Web: '<rect x="3" y="6" width="26" height="20" rx="2"/><path d="M3 12h26m-18 4h5m-5 4h10"/>',
@@ -86,7 +85,7 @@
       fallback();
       return box;
     }
-    if (categoriesWithPortraits.has(project.id)) box.classList.add('media--phone');
+    if (cover.kind === 'portrait') box.classList.add('media--phone');
     const img = artwork(cover.src, cover.alt);
     if (cover.position) img.style.objectPosition = cover.position;
     img.addEventListener('error', fallback, { once: true });

@@ -123,6 +123,11 @@
       screenshot('Guest home', 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c7/bb/a5/c7bba5ab-b20d-ad15-5aad-e96632a1545c/Art-Hotel__U007c_Home.png/320x480bb.jpg', 'Art Hotel guest app home screen'),
       screenshot('Guest assistant', 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/28/08/3d/28083d92-80cd-394d-c0b1-9fc3be92b0bb/Art-Hotel__U007c_Assistant.png/320x480bb.jpg', 'Art Hotel guest app assistant'),
     ],
+    letterbird: [
+      screenshot('Postbox', 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7a/2f/69/7a2f694c-4b2e-e321-dc88-9da3adc0ecb3/01-postbox.png/320x480bb.jpg', 'Letterbird postbox screen'),
+      screenshot('Write a letter', 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9a/d7/f1/9ad7f132-3504-6b2c-b1ca-646868ebd71e/03-compose.png/320x480bb.jpg', 'Letterbird letter composer'),
+      screenshot('Mail map', 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ae/5e/f1/ae5ef19e-b632-6d5f-e63e-b9dd10d29dfd/08-map.png/320x480bb.jpg', 'Letterbird map of where letters travel'),
+    ],
     kynami: [
       { label: 'Scheduler activity', kind: 'evidence', src: galleryAsset('giving-ops-activity'),
         alt: 'Giving Ops scheduler metrics and donation ledger',
