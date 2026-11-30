@@ -82,7 +82,7 @@ window.PORTFOLIO_STORIES = {
     "points": [
       [
         "Data",
-        "Public demo model uses UCI purchases. The local H&M workflow accepts articles and transaction CSVs."
+        "The published model was trained on UCI purchase records. The H&M training adapter accepts catalog and transaction CSVs."
       ],
       [
         "Model",
@@ -165,23 +165,23 @@ window.PORTFOLIO_STORIES = {
         "Integrate application APIs, payment services, and third-party features."
       ],
       [
-        "See an example",
-        "The Art Hotel image is an example guest app published by Bespokely."
+        "Art Hotel",
+        "The gallery shows the published Art Hotel guest app."
       ]
     ]
   },
   "investment-wallet": {
     "layout": "app",
     "color": "#89c8bd",
-    "heading": "Reconcile a demo wallet",
+    "heading": "Reconcile the wallet ledger",
     "points": [
       [
         "Deposit",
-        "Add sample cash and check the available balance."
+        "Record a test deposit and check the available balance."
       ],
       [
         "Allocate",
-        "Move sample money into fictional holdings using exact minor units."
+        "Allocate the balance to test holdings using exact minor units."
       ],
       [
         "Reconcile",

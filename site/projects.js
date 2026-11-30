@@ -45,7 +45,7 @@
       "category": "AI & Data",
       "status": "Runnable project",
       "description": "Estimate the next hour of household appliance demand from recent readings.",
-      "detail": "The model combines usage lags, the hour of day, day of week, and prior temperatures. The demo lets you change inputs and compare the forecast with historical examples.",
+      "detail": "The model combines usage lags, the hour of day, day of week, and prior temperatures. Change the inputs and compare the forecast with recorded energy use.",
       "stack": [
         "Python",
         "pandas",
@@ -79,7 +79,7 @@
       "category": "AI & Data",
       "status": "Runnable project",
       "description": "Find signs in full road images and draw boxes around the model’s detections.",
-      "detail": "A PyTorch CNN learns locations and four families of German traffic signs. The exported ONNX model runs locally on a sample scene or a JPG, PNG, or WebP you upload.",
+      "detail": "A PyTorch CNN learns locations and four families of German traffic signs. The exported ONNX model runs locally on a benchmark road image or a JPG, PNG, or WebP you upload.",
       "stack": [
         "PyTorch",
         "CNN",
@@ -155,7 +155,7 @@
         "Collaborative filtering",
         "Top-K evaluation"
       ],
-      "image": "assets/ml/fashion-cover.webp",
+      "image": "assets/ml/fashion-ranking.webp",
       "alt": "Ranked fashion and accessory suggestions from real UCI purchases",
       "links": [
         {
@@ -171,7 +171,7 @@
           "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/ml_suite/fashion.py"
         },
         {
-          "label": "Public demo model",
+          "label": "UCI-trained model",
           "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/models/fashion.json"
         }
       ]
@@ -217,7 +217,7 @@
       detail: 'I integrated model outputs into Flutter screens and supported real-time predictions and background processing. The app is listed on Google Play as Quit Adult Content.',
       stack: ['Flutter', 'Dart', 'On-device inference', 'Background services'],
       image: 'https://play-lh.googleusercontent.com/iAsjSc_8XerO-fgLfk6VMeKD8Ofr2mLdr1vKlf02xpXcC7MamwcDxGOLG1Tvgg2JEkiFubHHSi3LC6w9FVev=w600-h1000',
-      alt: 'Official Quit Must Google Play screenshot showing a sample performance report',
+      alt: 'Official Quit Must Google Play screenshot showing the performance report',
       links: [
         { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.geeklone.quitmust' },
         { label: 'Screenshots & contribution', url: document('mobile-apps/README.md#quit-must') },
@@ -229,7 +229,7 @@
       category: 'Mobile',
       status: 'Production case study',
       description: 'Configurable Flutter features for a hospitality platform serving guests and businesses.',
-      detail: 'I built reusable Flutter components and integrated application APIs, payment services, and third-party features. Art Hotel is an example guest app published by Bespokely.',
+      detail: 'I built reusable Flutter components and integrated application APIs, payment services, and third-party features. Bespokely published Art Hotel as a guest app.',
       stack: ['Flutter', 'Dart', 'API integration', 'Payments'],
       image: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c7/bb/a5/c7bba5ab-b20d-ad15-5aad-e96632a1545c/Art-Hotel__U007c_Home.png/320x480bb.jpg',
       alt: 'Official App Store image of Art Hotel, a guest app published by Bespokely',
@@ -244,9 +244,9 @@
       id: 'investment-wallet',
       title: 'Crescent Ledger',
       category: 'Mobile',
-      status: 'Runnable demo',
-      description: 'A Flutter investment wallet for sample deposits, holdings, and account activity.',
-      detail: 'Add demo cash, allocate it to fictional holdings, and reconcile available balances with the activity feed. Exact minor-unit amounts keep transaction arithmetic consistent.',
+      status: 'Runnable project',
+      description: 'A Flutter investment wallet for tracking cash, holdings, and account activity.',
+      detail: 'Record test transactions and reconcile cash and holdings against the activity feed. The local ledger uses exact minor-unit amounts to keep balances consistent.',
       stack: ['Flutter', 'Dart', 'Money modeling', 'Widget tests'],
       image: null,
       alt: '',
@@ -264,7 +264,7 @@
       alt: '',
       links: [
         { label: 'Case study', url: document('docs/case-studies.md#kynami--recurring-donations-and-scheduled-processing') },
-        { label: 'Related Giving Ops demo', url: source('projects/giving-ops') },
+        { label: 'Giving Ops source', url: source('projects/giving-ops') },
       ],
     },
     {
@@ -273,13 +273,13 @@
       category: 'Mobile',
       status: 'Production case study',
       description: 'Cross-platform mobile features for driver workflows and delivery confirmation.',
-      detail: 'I worked on order status, driver updates, and delivery confirmations, including API integration, testing, and app releases. Dispatch Desk demonstrates related workflow patterns with fictional data.',
+      detail: 'I worked on order status, driver updates, and delivery confirmations, including API integration, testing, and app releases. Dispatch Desk implements a separate delivery workflow with test orders.',
       stack: ['Cross-platform mobile', 'API integration', 'Delivery workflows', 'App releases'],
       image: null,
       alt: '',
       links: [
         { label: 'Case study', url: document('docs/case-studies.md#devex-it--delivery-tracking-and-driver-workflows') },
-        { label: 'Related Dispatch Desk demo', url: source('projects/dispatch-ops') },
+        { label: 'Dispatch Desk source', url: source('projects/dispatch-ops') },
       ],
     },
     {
@@ -299,7 +299,7 @@
       title: 'Fusion · Flutter and Android Torch',
       category: 'Mobile',
       status: 'Public source project',
-      description: 'A small Flutter prototype for controlling the Android flashlight.',
+      description: 'A Flutter app for controlling the Android flashlight.',
       detail: 'The Flutter UI calls native Kotlin code to switch the device torch on and off.',
       stack: ['Flutter', 'Dart', 'Kotlin', 'Android'],
       image: null,

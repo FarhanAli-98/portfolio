@@ -97,10 +97,7 @@
   function projectAction(project) {
     return {
       'Published app': 'View app',
-      'Runnable demo': 'Explore demo',
       'Runnable project': 'Explore project',
-      'Design prototype': 'View prototype',
-      'Proposed concept': 'View concept',
       'Production case study': 'Read case study',
     }[project.status] || 'View project';
   }
