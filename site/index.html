@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=wireflows">
+  <link rel="stylesheet" href="portfolio-guide.css?v=1">
   <script src="starfield.js" defer></script>
   <script src="galaxy.js?v=galaxy-detail" defer></script>
   <script src="projects.js?v=wireflows" defer></script>
@@ -24,7 +25,8 @@
   <script src="project-galleries.js?v=wireflows" defer></script>
   <script src="project-flows.js?v=1" defer></script>
   <script src="gallery.js?v=wireflows" defer></script>
-  <script src="app.js?v=letterbird" defer></script>
+  <script src="portfolio-guide.js?v=1" defer></script>
+  <script src="app.js?v=conversation" defer></script>
 </head>
 <body>
   <canvas id="starfield" aria-hidden="true"></canvas>
@@ -66,14 +68,39 @@
       </div>
       <div class="shell hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow hero-intro"><span></span>Farhan Ali · Software engineer</p>
-          <h1 id="hero-title">Applied AI.<br> <em>Built to ship.</em></h1>
-          <p class="hero-summary">I build software that puts models to work. Explore five projects across forecasting, computer vision, and recommendations, followed by my mobile engineering work.</p>
+          <p class="eyebrow hero-intro"><span></span>Applied AI &amp; mobile engineering</p>
+          <h1 id="hero-title">Farhan <em>Ali.</em></h1>
+          <p class="hero-summary">I build Flutter apps and put machine learning to work in real products. Explore my work across forecasting, computer vision, payments, and delivery.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#work">Explore AI projects</a>
-            <a class="button button-quiet" href="mailto:farhanalidev1@gmail.com">Email me</a>
+            <a class="button button-primary" href="#work">Explore projects</a>
+            <a class="button button-quiet" href="#contact">Discuss a project</a>
           </div>
         </div>
+        <section class="portfolio-guide" id="portfolio-guide" aria-labelledby="guide-title" hidden>
+          <div class="guide-heading">
+            <span class="guide-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h22v13H16l-5 4v-4H5zM10 15h4m4 0h4"/></svg></span>
+            <div>
+              <h2 id="guide-title">Ask about my work</h2>
+              <p>Find projects, skills, and ways to work together.</p>
+            </div>
+          </div>
+          <form class="guide-form" id="guide-form" role="search" aria-labelledby="guide-title">
+            <label for="guide-input" class="sr-only">Question about Farhan’s work</label>
+            <input id="guide-input" type="search" placeholder="e.g. How do you detect traffic signs?" maxlength="180" required autocomplete="off">
+            <button type="submit">Ask</button>
+          </form>
+          <div class="guide-prompts" aria-label="Suggested questions" role="group">
+            <button type="button">Show me computer vision</button>
+            <button type="button">What Flutter apps have you shipped?</button>
+            <button type="button">Can we work together?</button>
+          </div>
+          <div class="guide-result" id="guide-result" aria-live="polite" aria-atomic="true">
+            <a class="guide-feature" href="?project=ml-traffic#work" data-guide-project="ml-traffic">
+              <img src="assets/ml/traffic-cover.webp" alt="" width="112" height="72">
+              <span><small>Featured case study</small><strong>Traffic Sign Detection</strong></span>
+            </a>
+          </div>
+        </section>
       </div>
     </section>
 

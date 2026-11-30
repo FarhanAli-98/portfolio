@@ -220,6 +220,7 @@
   });
 
   if (projects.length) {
+    window.setupPortfolioGuide?.(projects, openProject);
     showSpotlight();
     for (const [category, id] of [['AI & Data', 'ai-grid'], ['Mobile', 'mobile-grid']]) {
       const cards = projects.filter(project => project.category === category).map(makeCard);
