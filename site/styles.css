@@ -811,3 +811,5 @@ html[data-motion="running"] .workflow-scan-line { animation: scan 1.45s var(--ea
     transform: rotate(-45deg);
   }
 }
+
+.inline-project-directory { display: inline-block; margin-top: .35rem; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }

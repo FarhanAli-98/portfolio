@@ -111,5 +111,11 @@
         alt: 'Dispatch Desk queue and delivery confirmation',
         caption: 'Dispatch Desk shows driver assignment and delivery confirmation using test orders.' },
     ],
+    'flutter-product-assessment': [
+      { label: 'App icon', kind: 'portrait',
+        src: 'https://raw.githubusercontent.com/FarhanAli-98/assessment/98df98c3f754361f8fc81017b30a81deea66586e/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png',
+        alt: 'Launcher icon from the Flutter Product Management Assessment',
+        caption: 'The launcher icon bundled with the public assessment source.' },
+    ],
   };
 })();
