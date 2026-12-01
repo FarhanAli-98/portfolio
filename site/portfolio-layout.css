@@ -19,8 +19,11 @@ body { background: var(--paper); color: var(--paper-ink); }
 .mark { border-color: #6f5350; border-radius: 50%; }
 .motion-toggle { background: var(--panel); }
 .motion-toggle:hover, .motion-toggle[aria-pressed="true"] { border-color: var(--accent); }
-.footer .inline-links a { color: var(--paper-muted); }
-.footer .inline-links a:hover, .footer .mark { color: var(--paper-accent); }
+.footer { flex-wrap: wrap; padding-block: 1.35rem; }
+.footer .inline-links a, .footer-credit { color: var(--paper-muted); }
+.footer .inline-links a:hover, .footer .mark, .footer-credit a:hover { color: var(--paper-accent); }
+.footer-credit { flex-basis: 100%; border-top: 1px solid var(--paper-line); padding-top: .8rem; font-size: .875rem; }
+.footer-credit a { text-decoration: underline; text-underline-offset: .2em; }
 
 .hero {
   color: var(--ink);
