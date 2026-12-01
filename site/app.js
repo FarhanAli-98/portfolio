@@ -170,7 +170,10 @@
   function setProjectUrl(id) {
     const url = new URL(window.location.href);
     if (id) url.searchParams.set('project', id);
-    else url.searchParams.delete('project');
+    else {
+      url.searchParams.delete('project');
+      url.searchParams.delete('view');
+    }
     history.replaceState(null, '', url);
   }
 

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'scripts/build-project-pages.cjs'
       - '.github/workflows/publish-portfolio.yml'
   workflow_dispatch:
 
@@ -26,6 +27,8 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
+      - name: Build and verify permanent project pages
+        run: node scripts/build-project-pages.cjs
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v3
         with:
