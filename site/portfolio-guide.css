@@ -1,20 +1,3 @@
-.hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5.3vw, 5.6rem);
-  align-content: center;
-  min-height: clamp(575px, calc(86svh - 74px), 760px);
-  padding-block: 4.25rem 6.25rem;
-}
-
-.hero h1 { font-size: clamp(3.75rem, 7.35vw, 7.5rem); }
-.hero-summary { max-width: 39ch; }
-.hero-art::after {
-  background: linear-gradient(90deg, #05060ef7, #05060e9c 44%, #05060e28 78%),
-    linear-gradient(180deg, #05060e48, transparent 18% 74%, #060811da);
-}
-.galaxy-stage { inset-inline-start: 20%; }
-
 .portfolio-guide {
   --guide-mint: #a5ecd7;
   position: relative;
@@ -81,17 +64,7 @@
 .guide-feature small { color: #bdccdb; font-size: .82rem; }
 .guide-feature strong { color: inherit; font-size: .94rem; }
 
-@media (max-width: 840px) {
-  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 2rem; min-height: 0; padding-block: 3.25rem 6rem; }
-  .hero h1 { font-size: clamp(3.3rem, 10.5vw, 5.7rem); }
-  .portfolio-guide { width: min(100%, 560px); }
-  .hero-art { inset: 0 -15% -3% 7%; }
-  .galaxy-stage { inset: auto -4% 0 5%; height: min(70%, 540px); }
-  .galaxy-controls { bottom: 1.25rem; }
-}
 @media (max-width: 475px) {
-  .hero-inner { gap: 1.5rem; padding-top: 2.45rem; }
-  .hero-actions { margin-top: 1.1rem; }
   .portfolio-guide { border-radius: 18px; }
   .guide-heading { gap: .65rem; }
   .guide-symbol { width: 38px; height: 38px; border-radius: 9px; }
