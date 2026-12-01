@@ -131,10 +131,8 @@
     const section = document.querySelector('#project-spotlight');
     const options = document.querySelector('#spotlight-options');
     const panel = document.querySelector('#spotlight-panel');
-    const status = document.querySelector('#spotlight-status');
     const items = spotlightProjects.filter(item => byId.has(item.id));
     if (!items.length) return;
-    let selectedIndex = 0;
 
     function select(item, button) {
       for (const option of options.children) option.setAttribute('aria-pressed', String(option === button));
@@ -162,19 +160,9 @@
       const button = element('button', 'spotlight-option', item.label);
       button.type = 'button';
       button.setAttribute('aria-controls', panel.id);
-      button.addEventListener('click', () => {
-        selectedIndex = items.indexOf(item);
-        select(item, button);
-        status.textContent = byId.get(item.id).title;
-      });
+      button.addEventListener('click', () => select(item, button));
       options.append(button);
     });
-    for (const [id, direction] of [['spotlight-previous', -1], ['spotlight-next', 1]]) {
-      document.getElementById(id).addEventListener('click', () => {
-        const index = (selectedIndex + direction + items.length) % items.length;
-        options.children[index].click();
-      });
-    }
     select(items[0], options.firstElementChild);
     section.hidden = false;
   }
@@ -232,15 +220,6 @@
   });
 
   if (projects.length) {
-    for (const link of document.querySelectorAll('[data-project-link]')) {
-      const project = byId.get(link.dataset.projectLink);
-      if (!project) continue;
-      link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        openProject(project, link);
-      });
-    }
     window.setupPortfolioGuide?.(projects, openProject);
     showSpotlight();
     for (const [category, id] of [['AI & Data', 'ai-grid'], ['Mobile', 'mobile-grid']]) {

@@ -4,40 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Farhan Ali’s portfolio. Five runnable machine learning projects with public code and model artifacts, followed by published mobile apps and Flutter work.">
-  <meta name="theme-color" content="#241e23">
+  <meta name="theme-color" content="#060811">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Farhan Ali — Applied AI &amp; Software Engineering">
   <meta property="og:description" content="Five working machine learning projects and selected mobile engineering by Farhan Ali.">
-  <meta property="og:image" content="https://farhanali-98.github.io/portfolio/assets/ml/traffic-cover.webp">
+  <meta property="og:image" content="https://farhanali-98.github.io/portfolio/assets/galaxy.webp">
   <meta property="og:url" content="https://farhanali-98.github.io/portfolio/">
   <link rel="canonical" href="https://farhanali-98.github.io/portfolio/">
   <title>Farhan Ali — Applied AI &amp; Software Engineering</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=sections">
-  <link rel="stylesheet" href="portfolio-guide.css?v=2">
-  <link rel="stylesheet" href="portfolio-layout.css?v=2">
-  <script src="motion.js?v=1" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=galaxy-return">
+  <link rel="stylesheet" href="portfolio-guide.css?v=1">
+  <script src="starfield.js" defer></script>
+  <script src="galaxy.js?v=galaxy-detail" defer></script>
   <script src="projects.js?v=wireflows" defer></script>
   <script src="project-stories.js?v=wireflows" defer></script>
   <script src="project-galleries.js?v=wireflows" defer></script>
   <script src="project-flows.js?v=1" defer></script>
   <script src="gallery.js?v=wireflows" defer></script>
   <script src="portfolio-guide.js?v=1" defer></script>
-  <script src="app.js?v=sections" defer></script>
+  <script src="app.js?v=conversation" defer></script>
 </head>
 <body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="wordmark" href="./" aria-label="Farhan Ali home"><span class="mark" aria-hidden="true">fa.</span><span>Farhan Ali</span></a>
       <nav aria-label="Main navigation">
+        <a href="#work">AI projects</a>
+        <a href="#mobile">Mobile</a>
+        <a href="#services">Services</a>
         <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#work">Projects</a>
       </nav>
       <div class="header-actions">
         <button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="false" hidden>
@@ -50,65 +51,59 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="hero" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <img src="assets/galaxy.webp" alt="" width="1586" height="992" fetchpriority="high">
+      </div>
+      <div class="galaxy-stage">
+        <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+        <canvas id="galaxy-canvas-fallback" aria-hidden="true"></canvas>
+        <div class="galaxy-controls">
+          <span id="galaxy-instruction">Drag to orbit</span>
+          <button type="button" id="galaxy-view" aria-describedby="galaxy-instruction" hidden>
+            <svg aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.35"><circle cx="11" cy="11" r="3"/><ellipse cx="11" cy="11" rx="10" ry="5" transform="rotate(-34 11 11)"/></svg>
+            Change view
+          </button>
+        </div>
+      </div>
       <div class="shell hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow hero-intro">Software engineer · Pakistan</p>
-          <h1 id="hero-title">Farhan Ali<span>.</span></h1>
-          <p class="hero-specialty">Applied AI &amp; mobile engineering</p>
-          <p class="hero-summary">I build Flutter apps, integrate payments and APIs, and put machine learning models to work.</p>
+          <p class="eyebrow hero-intro"><span></span>Applied AI &amp; mobile engineering</p>
+          <h1 id="hero-title">Farhan <em>Ali.</em></h1>
+          <p class="hero-summary">I build Flutter apps and put machine learning to work in real products. Explore my work across forecasting, computer vision, payments, and delivery.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#work">Explore projects</a>
             <a class="button button-quiet" href="#contact">Discuss a project</a>
           </div>
         </div>
-        <a class="hero-feature" href="?project=ml-traffic#work" data-project-link="ml-traffic">
-          <img src="assets/ml/traffic-cover.webp" alt="Road scene from the traffic sign detection project" width="960" height="600" fetchpriority="high">
-          <span class="hero-feature-copy"><small>Featured project · Computer vision</small><strong>Traffic Sign Detection</strong></span>
-        </a>
+        <section class="portfolio-guide" id="portfolio-guide" aria-labelledby="guide-title" hidden>
+          <div class="guide-heading">
+            <span class="guide-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h22v13H16l-5 4v-4H5zM10 15h4m4 0h4"/></svg></span>
+            <div>
+              <h2 id="guide-title">Ask about my work</h2>
+              <p>Find projects, skills, and ways to work together.</p>
+            </div>
+          </div>
+          <form class="guide-form" id="guide-form" role="search" aria-labelledby="guide-title">
+            <label for="guide-input" class="sr-only">Question about Farhan’s work</label>
+            <input id="guide-input" type="search" placeholder="e.g. How do you detect traffic signs?" maxlength="180" required autocomplete="off">
+            <button type="submit">Ask</button>
+          </form>
+          <div class="guide-prompts" aria-label="Suggested questions" role="group">
+            <button type="button">Show me computer vision</button>
+            <button type="button">What Flutter apps have you shipped?</button>
+            <button type="button">Can we work together?</button>
+          </div>
+          <div class="guide-result" id="guide-result" aria-live="polite" aria-atomic="true">
+            <a class="guide-feature" href="?project=ml-traffic#work" data-guide-project="ml-traffic">
+              <img src="assets/ml/traffic-cover.webp" alt="" width="112" height="72">
+              <span><small>Featured case study</small><strong>Traffic Sign Detection</strong></span>
+            </a>
+          </div>
+        </section>
       </div>
     </section>
 
-    <section class="shell section about reveal" id="about" aria-labelledby="about-title">
-      <div>
-        <h2 id="about-title">A little about me<span>.</span></h2>
-      </div>
-      <div class="about-copy">
-        <p>I’m a software engineer based in Pakistan with more than four years of experience building and shipping production software.</p>
-        <p>I led mobile architecture and development for Sukuk Capital’s investment app, including its wallet, portfolio, payment integrations, and release pipeline. My work also spans in-app offers for Entertainment, recurring donations for Kynami, and on-device classification for Quit Must.</p>
-        <div class="inline-links"><a href="https://github.com/FarhanAli-98">GitHub</a><a href="https://www.linkedin.com/in/farhan-a-64a254209/">LinkedIn</a></div>
-      </div>
-    </section>
-
-    <section class="career-band" id="experience" aria-labelledby="experience-title">
-      <div class="shell section">
-        <div class="section-head reveal">
-          <h2 id="experience-title">Experience<span>.</span></h2>
-          <p>Building mobile products from architecture and API integration through testing and release.</p>
-        </div>
-        <ol class="career-list">
-          <li><p class="career-date">Oct 2024 – Present</p><div><h3>Sukuk Capital</h3><p class="career-role">Application Developer</p><p>Lead Flutter development for investment, wallet, and repayment flows. Integrate banking and payment APIs and manage release automation.</p></div></li>
-          <li><p class="career-date">Jun 2022 – Jun 2024</p><div><h3>TxLabz</h3><p class="career-role">Software Engineer</p><p>Built mobile and API-backed features, contributed reusable components, and worked with designers and engineers to release client applications.</p></div></li>
-          <li><p class="career-date">Aug 2021 – Apr 2022</p><div><h3>Geek Lone Technology</h3><p class="career-role">Mobile Application Developer</p><p>Worked on Flutter development, release testing, and on-device classification for content filtering.</p></div></li>
-          <li><p class="career-date">Oct 2020 – May 2021</p><div><h3>Devex IT</h3><p class="career-role">Mobile Application Developer</p><p>Built order status, driver updates, and delivery confirmation flows for a cross-platform logistics app.</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="shell section" id="skills" aria-labelledby="skills-title">
-      <div class="section-head reveal">
-        <h2 id="skills-title">Skills<span>.</span></h2>
-        <p>See how I’ve used these tools in published apps and machine learning projects.</p>
-      </div>
-      <div class="skill-grid">
-        <a href="?project=sukuk-capital#mobile" data-project-link="sukuk-capital"><h3>Mobile development</h3><p>Flutter · Dart · Riverpod</p></a>
-        <a href="?project=ml-energy#work" data-project-link="ml-energy"><h3>Machine learning</h3><p>Python · pandas · scikit-learn</p></a>
-        <a href="?project=ml-traffic#work" data-project-link="ml-traffic"><h3>Computer vision</h3><p>PyTorch · ONNX · OpenCV</p></a>
-        <a href="?project=kynami#mobile" data-project-link="kynami"><h3>Backend integrations</h3><p>TypeScript · REST APIs · Firebase</p></a>
-      </div>
-    </section>
-
-    <div class="work-band">
     <section class="shell section work-section" id="work" aria-labelledby="work-title">
       <div class="section-head reveal">
         <h2 id="work-title">Machine learning<span>.</span></h2>
@@ -117,11 +112,6 @@
       <div class="spotlight" id="project-spotlight" hidden>
         <div class="spotlight-options" id="spotlight-options" role="group" aria-label="Featured AI projects"></div>
         <div id="spotlight-panel" class="spotlight-panel"></div>
-        <div class="spotlight-pagination" role="group" aria-label="Browse featured projects">
-          <button type="button" id="spotlight-previous" class="button button-quiet">Previous project</button>
-          <button type="button" id="spotlight-next" class="button button-quiet">Next project</button>
-          <span class="sr-only" id="spotlight-status" aria-live="polite"></span>
-        </div>
       </div>
       <div class="project-grid ml-grid" id="ai-grid"></div>
       <noscript><p><a href="https://github.com/FarhanAli-98/medic/tree/main/projects/applied-ml">Read the five project guides on GitHub</a>.</p></noscript>
@@ -133,33 +123,6 @@
         <p>Published apps, production case studies, and selected Flutter source projects.</p>
       </div>
       <div class="project-grid" id="mobile-grid"></div>
-    </section>
-    </div>
-
-    <section class="shell portfolio-guide" id="portfolio-guide" aria-labelledby="guide-title" hidden>
-      <div class="guide-heading">
-        <span class="guide-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h22v13H16l-5 4v-4H5zM10 15h4m4 0h4"/></svg></span>
-        <div>
-          <h2 id="guide-title">Ask about my work</h2>
-          <p>Find projects, skills, and ways to work together.</p>
-        </div>
-      </div>
-      <form class="guide-form" id="guide-form" role="search" aria-labelledby="guide-title">
-        <label for="guide-input" class="sr-only">Question about Farhan’s work</label>
-        <input id="guide-input" type="search" placeholder="e.g. How do you detect traffic signs?" maxlength="180" required autocomplete="off">
-        <button type="submit">Ask</button>
-      </form>
-      <div class="guide-prompts" aria-label="Suggested questions" role="group">
-        <button type="button">Show me computer vision</button>
-        <button type="button">What Flutter apps have you shipped?</button>
-        <button type="button">Can we work together?</button>
-      </div>
-      <div class="guide-result" id="guide-result" aria-live="polite" aria-atomic="true">
-        <a class="guide-feature" href="?project=ml-traffic#work" data-guide-project="ml-traffic">
-          <img src="assets/ml/traffic-cover.webp" alt="" width="112" height="72">
-          <span><small>Featured case study</small><strong>Traffic Sign Detection</strong></span>
-        </a>
-      </div>
     </section>
 
     <section class="services-wrap" id="services" aria-labelledby="services-title">
@@ -190,6 +153,18 @@
             <p>Payment and banking integrations, scheduled jobs, operational tools, and integrations that handle failures predictably.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="shell section about reveal" id="about" aria-labelledby="about-title">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2 id="about-title">Farhan Ali<span>.</span></h2>
+      </div>
+      <div class="about-copy">
+        <p>I’m a software engineer based in Pakistan with more than four years of experience building and shipping production software.</p>
+        <p>I led mobile architecture and development for Sukuk Capital’s investment app, including its wallet, portfolio, payment integrations, and release pipeline. My work also spans in-app offers for Entertainment, recurring donations for Kynami, and on-device classification for Quit Must.</p>
+        <div class="inline-links"><a href="https://github.com/FarhanAli-98">GitHub</a><a href="https://www.linkedin.com/in/farhan-a-64a254209/">LinkedIn</a></div>
       </div>
     </section>
 
