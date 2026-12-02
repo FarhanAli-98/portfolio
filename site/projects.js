@@ -23,19 +23,19 @@
       "links": [
         {
           "label": "Run locally",
-          "url": "https://github.com/FarhanAli-98/medic/tree/main/projects/applied-ml#run-locally"
+          "url": "https://github.com/FarhanAli-98/medic/tree/agriculture-yield-forecasting#run-locally"
         },
         {
           "label": "Read the project",
-          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/docs/agriculture.md"
+          "url": "https://github.com/FarhanAli-98/medic/blob/agriculture-yield-forecasting/docs/agriculture.md"
         },
         {
           "label": "View source",
-          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/ml_suite/forecast.py"
+          "url": "https://github.com/FarhanAli-98/medic/blob/agriculture-yield-forecasting/ml_suite/forecast.py"
         },
         {
           "label": "Model and holdout",
-          "url": "https://github.com/FarhanAli-98/medic/blob/main/projects/applied-ml/models/crop.json"
+          "url": "https://github.com/FarhanAli-98/medic/blob/agriculture-yield-forecasting/models/crop.json"
         }
       ]
     },
