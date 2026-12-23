@@ -13,11 +13,23 @@ const projectPermalinks = Object.freeze({
   kynami: 'kynami',
   'devex-delivery': 'devex-delivery',
   'flutter-product-assessment': 'flutter-product-assessment',
+  // Added December 2026. Existing entries above are linked from CVs: never rename them.
+  'ml-transaction-review': 'transaction-review-lab',
+  'ml-delivery-eta': 'delivery-eta-intervals',
+  'ml-inventory-forecast': 'inventory-demand-forecasting',
+  'ml-nearby-offers': 'nearby-offers-recommender',
+  'visual-inspection': 'visual-inspection-returns',
+  'harborline-help-desk': 'harborline-help-desk',
+  'giving-ops': 'giving-ops',
+  'dispatch-desk': 'dispatch-desk',
+  'grant-desk': 'grant-desk',
+  'crescent-ledger': 'crescent-ledger',
 });
 
 if (typeof module !== 'undefined') {
   module.exports = projectPermalinks;
 } else {
+  window.PORTFOLIO_PERMALINKS = projectPermalinks;
   const params = new URLSearchParams(window.location.search);
   const id = params.get('project');
   if (Object.hasOwn(projectPermalinks, id) && params.get('view') !== 'interactive') {
