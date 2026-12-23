@@ -193,7 +193,7 @@ write('', page({
   description: 'Every project in Farhan Ali’s portfolio: machine learning, web and backend, and mobile engineering case studies.',
   prefix: '../',
   canonical: 'projects/',
-  image: 'assets/galaxy.webp',
+  image: 'assets/og-image.jpg',
   body: `<header class="project-intro"><p class="eyebrow">Project directory</p><h1>Projects</h1>
 <p class="summary">Browse Farhan Ali’s machine learning, web and backend, and mobile engineering case studies.</p></header>
 <nav class="page-links jump-links" aria-label="Project categories">${categories.map(group => `<a href="#${group.id}">${escape(group.label)}</a>`).join('')}</nav>
