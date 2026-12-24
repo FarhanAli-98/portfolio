@@ -81,3 +81,19 @@ test('embedded workflow data parses on every page', () => {
     assert.ok(Array.isArray(paths) && paths.length && paths.every(path => path.steps.length >= 3), slug);
   }
 });
+
+test('runnable projects show development and testing images that exist', () => {
+  globalThis.window = {};
+  require('../site/project-galleries.js');
+  const galleries = globalThis.window.PORTFOLIO_GALLERIES;
+  delete globalThis.window;
+  const runnable = ['ml-crop', 'ml-energy', 'ml-traffic', 'ml-face', 'ml-fashion', 'ml-transaction-review', 'ml-delivery-eta',
+    'ml-inventory-forecast', 'ml-nearby-offers', 'visual-inspection', 'harborline-help-desk', 'giving-ops', 'dispatch-desk', 'grant-desk'];
+  for (const id of runnable) {
+    const phases = new Set(galleries[id].map(slide => slide.phase));
+    assert.ok(phases.has('build') && phases.has('test'), `${id} needs development and testing images`);
+  }
+  for (const slide of Object.values(galleries).flat().filter(slide => slide.phase)) {
+    assert.ok(existsSync(join(site, slide.src)), `missing ${slide.src}`);
+  }
+});

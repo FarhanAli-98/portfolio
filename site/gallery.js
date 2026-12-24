@@ -19,8 +19,18 @@
     return item;
   }
 
+  // Slides are grouped into phases so a long gallery stays easy to scan.
+  const PHASES = [['demo', 'Live demo'], ['overview', 'Overview'], ['results', 'Results'], ['screens', 'App screens'],
+    ['build', 'Development'], ['test', 'Testing'], ['workflow', 'Workflow']];
+  const phaseOrder = Object.fromEntries(PHASES.map(([key], i) => [key, i]));
+  function phaseOf(slide) {
+    if (slide.kind === 'demo' || slide.kind === 'workflow' || slide.kind === 'overview') return slide.kind;
+    return slide.phase || (slide.kind === 'photo' ? 'overview' : slide.kind === 'portrait' ? 'screens' : 'results');
+  }
+
   function getSlides(project, { demo = false } = {}) {
-    const images = galleryData[project.id] || [];
+    const images = (galleryData[project.id] || []).map((slide, i) => [slide, i])
+      .sort(([a, i], [b, j]) => phaseOrder[phaseOf(a)] - phaseOrder[phaseOf(b)] || i - j).map(([slide]) => slide);
     const paths = window.PORTFOLIO_FLOWS?.[project.id] || [];
     const live = demo && window.PortfolioDemos?.has(project.id)
       ? [{ kind: 'demo', label: 'Live demo', caption: 'Runs the published model in your browser. Nothing is uploaded.' }]
@@ -289,7 +299,12 @@
     location.setAttribute('aria-atomic', 'true');
     const choices = node('div', 'gallery-choices');
     choices.setAttribute('role', 'group');
-    choices.setAttribute('aria-label', 'Choose a slide');
+    const groups = PHASES.map(([key, name]) => ({ key, name, slides: slides.flatMap((slide, i) => phaseOf(slide) === key ? [i] : []) }))
+      .filter(group => group.slides.length);
+    const phased = groups.length > 1 && slides.length > groups.length;
+    choices.setAttribute('aria-label', phased ? 'Choose a section' : 'Choose a slide');
+    const within = node('div', 'gallery-subchoices');
+    within.setAttribute('role', 'group');
     let index = 0;
     let stopWorkflow;
     let destroyWorkflow;
@@ -330,25 +345,57 @@
       }
       location.textContent = `${index + 1} / ${slides.length}`;
       location.setAttribute('aria-label', `Slide ${index + 1} of ${slides.length}: ${slide.label}`);
-      for (const [position, selector] of [...choices.children].entries()) {
-        selector.setAttribute('aria-pressed', String(position === index));
+      if (!phased) {
+        for (const [position, selector] of [...choices.children].entries()) {
+          selector.setAttribute('aria-pressed', String(position === index));
+        }
+        return;
       }
+      const group = groups.find(candidate => candidate.slides.includes(index));
+      for (const [position, selector] of [...choices.children].entries()) {
+        selector.setAttribute('aria-pressed', String(groups[position] === group));
+      }
+      within.hidden = group.slides.length < 2;
+      within.setAttribute('aria-label', `${group.name} images`);
+      within.replaceChildren(...group.slides.map(i => {
+        const option = button('gallery-subchoice', slides[i].label);
+        option.setAttribute('aria-pressed', String(i === index));
+        option.addEventListener('click', () => {
+          if (i !== index) render(i, Math.sign(i - index));
+        });
+        return option;
+      }));
     }
 
-    slides.forEach((slide, i) => {
-      const option = button('gallery-choice', slide.label);
-      option.addEventListener('click', () => {
-        if (i !== index) render(i, Math.sign(i - index));
+    if (phased) {
+      for (const group of groups) {
+        const option = button('gallery-choice', group.name);
+        if (group.slides.length > 1) {
+          option.append(node('span', 'gallery-choice-count', String(group.slides.length)));
+          option.setAttribute('aria-label', `${group.name}, ${group.slides.length} images`);
+        }
+        option.addEventListener('click', () => {
+          if (!group.slides.includes(index)) render(group.slides[0], Math.sign(group.slides[0] - index));
+        });
+        choices.append(option);
+      }
+    } else {
+      slides.forEach((slide, i) => {
+        const option = button('gallery-choice', slide.label);
+        option.addEventListener('click', () => {
+          if (i !== index) render(i, Math.sign(i - index));
+        });
+        choices.append(option);
       });
-      choices.append(option);
-    });
+    }
 
     previous.addEventListener('click', () => render(index - 1, -1));
     next.addEventListener('click', () => render(index + 1, 1));
     toolbar.append(previous, choices, next, location);
+    const controls = phased ? [toolbar, within] : [toolbar];
     if (slides.length === 1) gallery.append(viewport, caption);
-    else if (compact) gallery.append(viewport, toolbar, caption);
-    else gallery.append(toolbar, viewport, caption);
+    else if (compact) gallery.append(viewport, ...controls, caption);
+    else gallery.append(...controls, viewport, caption);
 
     gallery.addEventListener('keydown', event => {
       if (slides.length < 2 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('.workflow-demo, .gallery-demo, input, select, textarea')) return;
@@ -388,5 +435,5 @@
   }
 
   window.createPortfolioGallery = create;
-  window.portfolioCover = project => getSlides(project).find(slide => slide.src) || null;
+  window.portfolioCover = project => getSlides(project).find(slide => slide.src && !['build', 'test'].includes(slide.phase)) || null;
 })();
