@@ -1,7 +1,10 @@
 (() => {
   const galleryData = window.PORTFOLIO_GALLERIES || {};
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const canAnimate = () => !reducedMotion.matches && document.documentElement.dataset.motion !== 'paused';
+  const canAnimate = () => {
+    const motion = document.documentElement.dataset.motion;
+    return motion === 'running' || (!reducedMotion.matches && motion !== 'paused');
+  };
 
   function node(tag, className, text) {
     const item = document.createElement(tag);
@@ -16,15 +19,18 @@
     return item;
   }
 
-  function getSlides(project) {
+  function getSlides(project, { demo = false } = {}) {
     const images = galleryData[project.id] || [];
     const paths = window.PORTFOLIO_FLOWS?.[project.id] || [];
+    const live = demo && window.PortfolioDemos?.has(project.id)
+      ? [{ kind: 'demo', label: 'Live demo', caption: 'Runs the published model in your browser. Nothing is uploaded.' }]
+      : [];
     if (!paths.length) {
-      return images.length ? images : [{ kind: 'overview', label: 'Overview', caption: 'Engineering overview',
-        points: project.story.points }];
+      return [...live, ...(images.length ? images : [{ kind: 'overview', label: 'Overview', caption: 'Engineering overview',
+        points: project.story.points }])];
     }
     const flow = { kind: 'workflow', label: 'Workflow', caption: '', paths };
-    return images.length ? [...images, flow] : [flow];
+    return [...live, ...images, flow];
   }
 
   function link(text, href) {
@@ -116,8 +122,7 @@
     paths.setAttribute('aria-label', 'Workflow paths');
     const play = button('workflow-play', 'Play workflow');
     const scope = node('p', 'wireflow-scope');
-    const track = node('ol', 'wireflow-track');
-    track.setAttribute('aria-label', 'Connected workflow steps');
+    const track = node('div', 'wireflow-chart');
     const output = node('div', 'workflow-output wireflow-detail');
     output.setAttribute('aria-live', 'polite');
     output.setAttribute('aria-atomic', 'true');
@@ -126,8 +131,7 @@
     let stepIndex = 0;
     let selectedBranch = -1;
     let timer;
-    let stepButtons = [];
-    let branchButtons = [];
+    let chart;
     const current = () => slide.paths[pathIndex];
 
     function stop() {
@@ -136,19 +140,10 @@
       play.textContent = 'Play workflow';
     }
 
-    function select(index, branchIndex = -1) {
+    function select(index, branchIndex = -1, animate = false) {
       stepIndex = index;
       selectedBranch = branchIndex;
-      for (const [i, control] of stepButtons.entries()) {
-        control.setAttribute('aria-pressed', String(i === stepIndex && selectedBranch === -1));
-        control.closest('li').dataset.active = String(i === stepIndex);
-        control.closest('li').dataset.passed = String(i < stepIndex);
-      }
-      for (const [i, controls] of branchButtons.entries()) {
-        for (const [j, control] of controls.entries()) {
-          control.setAttribute('aria-pressed', String(i === stepIndex && j === selectedBranch));
-        }
-      }
+      chart?.update({ step: stepIndex, branch: selectedBranch }, { animate });
       renderDetail();
     }
 
@@ -166,8 +161,8 @@
         if (index >= 0) {
           const jump = button('wireflow-jump', `Go to ${alternative.target}`);
           jump.addEventListener('click', () => {
-            select(index);
-            stepButtons[index].focus();
+            select(index, -1, true);
+            chart.focusStep(index);
           });
           body.append(jump);
         }
@@ -188,34 +183,13 @@
     function renderPath() {
       const active = current();
       scope.textContent = active.scope;
-      track.style.setProperty('--wireflow-nodes', active.steps.length);
-      track.replaceChildren();
-      stepButtons = [];
-      branchButtons = [];
-      for (const [index, item] of active.steps.entries()) {
-        const entry = node('li', 'wireflow-entry');
-        const control = button('wireflow-step');
-        control.dataset.kind = item.kind.toLowerCase();
-        control.append(node('span', 'wireflow-step-type', item.kind), node('span', 'wireflow-step-name', item.label));
-        control.addEventListener('click', () => { stop(); select(index); });
-        stepButtons.push(control);
-        branchButtons.push([]);
-        entry.append(control);
-        if (item.branches?.length) {
-          const options = node('ul', 'wireflow-branches');
-          options.setAttribute('aria-label', `Alternate paths from ${item.label}`);
-          for (const [branchIndex, alternative] of item.branches.entries()) {
-            const branchEntry = node('li');
-            const option = button('wireflow-branch', alternative.label);
-            option.addEventListener('click', () => { stop(); select(index, branchIndex); });
-            branchButtons[index].push(option);
-            branchEntry.append(option);
-            options.append(branchEntry);
-          }
-          entry.append(options);
-        }
-        track.append(entry);
-      }
+      chart?.destroy();
+      chart = window.PortfolioFlowchart.create(active, {
+        label: `${active.label}: connected workflow steps`,
+        onStep: index => { stop(); select(index, -1, true); },
+        onBranch: (index, branchIndex) => { stop(); select(index, branchIndex, true); },
+      });
+      track.replaceChildren(chart.element);
       for (const [index, control] of [...paths.children].entries()) {
         control.setAttribute('aria-pressed', String(index === pathIndex));
       }
@@ -239,14 +213,14 @@
         return;
       }
       if (!canAnimate()) return;
-      select(0);
+      select(0, -1, false);
       play.textContent = 'Pause workflow';
       timer = setInterval(() => {
         if (!panel.isConnected || document.hidden || !canAnimate()) {
           stop();
           return;
         }
-        select(stepIndex + 1);
+        select(stepIndex + 1, -1, true);
         if (stepIndex >= current().steps.length - 1) stop();
       }, 3000);
     });
@@ -254,7 +228,7 @@
     top.append(paths, play);
     panel.append(top, scope, track, output);
     renderPath();
-    return { visual: panel, stop };
+    return { visual: panel, stop, destroy() { stop(); chart?.destroy(); } };
   }
 
   function art(slide) {
@@ -288,8 +262,19 @@
     return visual;
   }
 
-  function create(project, { compact = false, initialSlide = 0 } = {}) {
-    const slides = getSlides(project);
+  function liveDemo(project, base) {
+    const visual = node('div', 'gallery-demo');
+    let handle;
+    try {
+      handle = window.PortfolioDemos.mount(visual, project.id, { base });
+    } catch (error) {
+      visual.append(node('p', 'gallery-unavailable', 'The live demo could not start in this browser.'));
+    }
+    return { visual, destroy() { handle?.destroy?.(); } };
+  }
+
+  function create(project, { compact = false, initialSlide = 0, demo = !compact, base = '' } = {}) {
+    const slides = getSlides(project, { demo });
     const gallery = node('div', compact ? 'project-gallery project-gallery--spotlight' : 'project-gallery');
     gallery.setAttribute('role', 'group');
     gallery.setAttribute('aria-roledescription', 'carousel');
@@ -307,11 +292,12 @@
     choices.setAttribute('aria-label', 'Choose a slide');
     let index = 0;
     let stopWorkflow;
+    let destroyWorkflow;
     let start;
 
     function render(i, direction = 0) {
-      stopWorkflow?.();
-      stopWorkflow = undefined;
+      destroyWorkflow?.();
+      stopWorkflow = destroyWorkflow = undefined;
       index = (i + slides.length) % slides.length;
       const slide = slides[index];
       viewport.dataset.direction = direction < 0 ? 'back' : direction > 0 ? 'next' : 'none';
@@ -324,6 +310,11 @@
         const demo = workflow(slide, project);
         frame.append(demo.visual);
         stopWorkflow = demo.stop;
+        destroyWorkflow = demo.destroy;
+      } else if (slide.kind === 'demo') {
+        const live = liveDemo(project, base);
+        frame.append(live.visual);
+        destroyWorkflow = live.destroy;
       } else if (slide.kind === 'overview') {
         frame.append(overview(slide, project));
       } else {
@@ -360,7 +351,7 @@
     else gallery.append(toolbar, viewport, caption);
 
     gallery.addEventListener('keydown', event => {
-      if (slides.length < 2 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('.workflow-demo')) return;
+      if (slides.length < 2 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('.workflow-demo, .gallery-demo, input, select, textarea')) return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         const direction = event.key === 'ArrowLeft' ? -1 : 1;
@@ -368,7 +359,7 @@
       }
     });
     viewport.addEventListener('pointerdown', event => {
-      if (slides.length > 1 && event.pointerType === 'touch' && event.isPrimary && !event.target.closest('button')) {
+      if (slides.length > 1 && event.pointerType === 'touch' && event.isPrimary && !event.target.closest('button, .gallery-demo')) {
         start = [event.clientX, event.clientY];
       }
     });
@@ -385,12 +376,17 @@
     });
 
     render(initialSlide);
-    return { gallery, current: () => index, stop: () => stopWorkflow?.() };
+    return {
+      gallery,
+      current: () => index,
+      stop: () => stopWorkflow?.(),
+      destroy() {
+        destroyWorkflow?.();
+        stopWorkflow = destroyWorkflow = undefined;
+      },
+    };
   }
 
   window.createPortfolioGallery = create;
-  window.portfolioCover = project => {
-    const first = getSlides(project)[0];
-    return first.src ? first : null;
-  };
+  window.portfolioCover = project => getSlides(project).find(slide => slide.src) || null;
 })();

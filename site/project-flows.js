@@ -106,6 +106,140 @@
         step('Publish the model artifact', 'Output', 'Export the items, neighbors, popularity ordering, and metrics to JSON.', 'A portable item model that does not include raw shopper histories.'),
       ]),
     ],
+    'ml-transaction-review': [
+      path('Score a transaction', 'From one synthetic wallet transaction to a queue decision and its explanation.', [
+        step('Enter transaction details', 'Input', 'Supply the amount, the account’s typical amount, attempts in the last hour, account age, and whether the device is new.', 'One record in the model’s feature format.'),
+        step('Validate the inputs', 'Decision', 'Amounts must be positive and counts nonnegative before anything is scored.', 'A complete numeric feature row.', {
+          branches: [branch('Invalid value', 'The CLI exits with the validation message and scores nothing.', 'Enter transaction details')],
+        }),
+        step('Scale and score', 'Model', 'Apply the fitted scaler and logistic regression to estimate a review probability.', 'For the README example, a 92.7% synthetic review score.'),
+        step('Compare with the threshold', 'Decision', 'Queue the record for manual review when the score clears the threshold chosen on the validation window.', 'Manual review, because 92.7% is above the 5.4% threshold.', {
+          branches: [branch('Below the threshold', 'The record stays out of the queue. The lab routes samples and makes no transaction decisions.')],
+        }),
+        step('Explain the score', 'Output', 'Report each scaled feature’s contribution to the log-odds.', 'Amount relative to typical +3.32, recent attempts +1.88, new device +1.54, account age +0.40.'),
+      ]),
+      path('Train and evaluate', 'A chronological split keeps later activity out of fitting and threshold selection.', [
+        step('Simulate activity', 'Data', 'Generate 3,600 time-ordered records with gradual shifts in device novelty and attempt counts.', 'Labeled synthetic transactions.'),
+        step('Fit on the earliest window', 'Model', 'Fit the scaler and logistic regression on the first 2,160 rows.', 'Model coefficients.'),
+        step('Set the review budget', 'Decision', 'Choose the score threshold that sends 12% of the 720 validation records to review.', 'A fixed queue threshold.'),
+        step('Evaluate untouched records', 'Output', 'Score the final 720 records once and report the queue metrics.', '15.6% queued, 9.8% precision, 55.0% recall, and 0.79 ROC AUC.'),
+      ]),
+    ],
+    'ml-delivery-eta': [
+      path('Fit, calibrate, test', 'Three chronological phases keep later deliveries out of fitting and calibration.', [
+        step('Simulate deliveries', 'Data', 'Generate 2,400 time-ordered deliveries with gradual drift and route-dependent noise.', '1,440 for fitting, 480 for calibration, and 480 for testing.'),
+        step('Fit quantile models', 'Model', 'Train gradient-boosted regressors for the 5%, 50%, and 95% quantiles on the earliest deliveries.', 'A point estimate and a raw arrival window.'),
+        step('Calibrate the window', 'Model', 'Measure how far the raw window misses on the calibration deliveries and widen it with split conformal prediction.', 'A calibrated window targeting 90% coverage.'),
+        step('Check coverage', 'Decision', 'Count how often the actual duration of the final 480 deliveries falls inside the window.', '85% coverage. Drift keeps it below the 90% target.', {
+          branches: [branch('Coverage under drift', 'Split conformal calibration does not guarantee nominal coverage when the distribution shifts. The CLI reports the measured value.')],
+        }),
+        step('Compare with a baseline', 'Output', 'Compare with a historical median plus residual-width baseline on the same deliveries.', '26.9-minute windows and 5.4-minute median error, versus 68.8 and 17.2 minutes.'),
+      ]),
+    ],
+    'ml-inventory-forecast': [
+      path('Forecast and reorder', 'From recent demand to a suggested order for one item.', [
+        step('Read recent demand', 'Input', 'Take the daily demand history for the item.', 'Lags at 1, 7, 14, and 28 days, rolling means, and weekly signals.'),
+        step('Forecast recursively', 'Model', 'Predict tomorrow, feed the prediction back as a lag, and repeat for seven days.', 'Seven non-negative daily forecasts.'),
+        step('Size the order', 'Decision', 'Add the forecast to a safety buffer, then subtract on-hand stock and inbound units.', 'An illustrative reorder quantity.', {
+          branches: [branch('Stock already covers demand', 'The reorder rounds to zero instead of a negative order.')],
+        }),
+        step('Show the reorder', 'Output', 'Plot recent demand, the seven forecast days, and the reorder quantity.', 'A 248-unit reorder in the committed run.'),
+      ]),
+      path('Rolling-origin backtest', 'Each origin fits only on earlier days, so the backtest never sees the future.', [
+        step('Choose an origin', 'Data', 'Step through 30 non-overlapping forecast origins.', 'A training cutoff for each origin.'),
+        step('Refit on earlier days', 'Model', 'Train the gradient-boosting model on observations before the cutoff.', 'A model for that origin.'),
+        step('Score the next week', 'Decision', 'Compare the seven-day forecast with actual demand and with a seasonal-naive forecast.', 'Errors for both methods.'),
+        step('Aggregate the errors', 'Output', 'Combine MAE and WAPE over every origin.', 'About 12% WAPE, versus 16% for seasonal-naive.'),
+      ]),
+    ],
+    'ml-nearby-offers': [
+      path('Rank offers for a user', 'Retrieve nearby offers, then rank them by learned preference.', [
+        step('Locate the user', 'Input', 'Start from the user’s coordinates and category preferences.', 'A user ready for retrieval.'),
+        step('Filter candidates', 'Decision', 'Keep active offers within a 5 km Haversine radius.', 'Candidate offers with their distances.', {
+          branches: [branch('Nothing in range', 'The candidate list is empty, so no distant offers are recommended.')],
+        }),
+        step('Score preferences', 'Model', 'Weigh distance, discount, and category preference with the pairwise logistic model.', 'A preference score for every candidate.'),
+        step('Return the top five', 'Output', 'Sort by score and show the top five offers and their distances.', 'Offer 7 at 1.1 km ranks first for the example user.'),
+      ]),
+      path('Evaluate offline', 'Returning and cold-start users are measured separately on held-out data.', [
+        step('Simulate sessions', 'Data', 'Generate users, offers, and graded relevance labels.', 'Training sessions and held-out users.'),
+        step('Learn from pairs', 'Model', 'Turn each session into pairs of offers with different relevance and fit logistic regression on their differences.', 'Learned feature weights.'),
+        step('Compare rankers', 'Decision', 'Score learned, heuristic, and distance-only rankings with NDCG@5 and recall@5.', 'Metrics for 30 returning and 10 cold-start users.'),
+        step('Report by segment', 'Output', 'Show the comparison for each user group.', 'Returning: 0.910 learned, 0.886 heuristic, 0.362 distance. Cold start: 0.530, 0.523, 0.422.'),
+      ]),
+    ],
+    'visual-inspection': [
+      path('Review a return', 'From uploaded photos to a recorded reviewer decision.', [
+        step('Add return photos', 'Input', 'Open the parcel sample, or add an item with up to three views.', 'A return case with its photos.'),
+        step('Validate the images', 'Decision', 'Validate and normalize each upload before it is stored.', 'Photos and the return record committed together.', {
+          branches: [branch('Unsupported image', 'The form explains the problem and stores nothing. Choose another photo.', 'Add return photos')],
+        }),
+        step('Analyze photos', 'Model', 'If an API key is configured, the OpenAI adapter returns structured findings and approximate evidence areas.', 'Suggested findings for the reviewer.', {
+          branches: [branch('No key or provider error', 'Analysis is a separate action, so the photos remain available for manual review.', 'Record the decision')],
+        }),
+        step('Record the decision', 'Output', 'The reviewer records the outcome, written atomically to SQLite.', 'An authoritative decision that a late analysis cannot overwrite.'),
+      ]),
+    ],
+    'harborline-help-desk': [
+      path('Answer a question', 'Each reply is grounded in one help article or replaced with a clarifying question.', [
+        step('Ask a question', 'Input', 'Ask about receipts, bank transfers, support requests, or account safety.', 'A question of up to 500 characters.'),
+        step('Rank articles', 'Model', 'Score every article’s title, keywords, and passage with BM25.', 'Candidates ordered by relevance.'),
+        step('Check the evidence', 'Decision', 'Require topic-specific terms, enough coverage of the question, and a clear lead over the next article.', 'One article accepted as the source.', {
+          branches: [branch('Weak or conflicting match', 'Ask for a more specific question instead of guessing.', 'Ask a question')],
+        }),
+        step('Quote and cite', 'Output', 'Reproduce the passage verbatim and link to its help article.', 'A grounded answer with its citation.'),
+      ]),
+    ],
+    'giving-ops': [
+      path('Process due gifts', 'One scheduler run, from due installments to a reconciled ledger.', [
+        step('Find due installments', 'Data', 'Materialize one installment per subscription and due date on the simulated clock.', 'The gifts due now.'),
+        step('Persist the attempt', 'Data', 'Write the attempt before calling the gateway, so a crash can resume it.', 'A pending attempt with its own ID.'),
+        step('Charge the gateway', 'Service', 'Send the charge with the attempt ID as its idempotency key.', 'A receipt or a decline.', {
+          branches: [
+            branch('Temporary decline', 'Schedule a retry with bounded exponential backoff.', 'Find due installments'),
+            branch('Permanent decline', 'Mark the gift as needing a replacement payment method.'),
+          ],
+        }),
+        step('Settle the ledger', 'Output', 'Commit the receipt to the ledger. Running the scheduler again leaves the totals unchanged.', 'Settled gifts and an updated total.'),
+      ]),
+      path('Recover after a crash', 'The tests interrupt processing between the gateway receipt and the ledger commit.', [
+        step('Gateway records a charge', 'Service', 'The simulated gateway commits a receipt for the attempt.', 'A receipt keyed by the attempt ID.'),
+        step('Processing stops', 'Decision', 'The process ends before the ledger commit.', 'A pending attempt with a matching receipt.'),
+        step('Reuse the attempt', 'Data', 'The next run picks up the pending attempt instead of creating a new charge.', 'The same idempotency key.'),
+        step('Reconcile the receipt', 'Output', 'Settle the gift from the existing receipt.', 'One charge and one ledger entry.'),
+      ]),
+    ],
+    'dispatch-desk': [
+      path('Complete a delivery', 'Every action is accepted only from its required status.', [
+        step('Add a delivery', 'Input', 'The dispatcher creates a stop with a four-digit recipient code.', 'A pending delivery.'),
+        step('Assign a driver', 'Action', 'Assign or change the driver while the delivery is pending or assigned.', 'An assigned delivery.'),
+        step('Mark collected', 'Decision', 'Only the assigned driver can record the pickup.', 'A collected delivery.', {
+          branches: [branch('Another driver acts', 'The request is rejected and the delivery is unchanged.')],
+        }),
+        step('Confirm the handoff', 'Decision', 'The assigned driver enters the recipient’s code, checked against a salted digest.', 'A delivered order.', {
+          branches: [
+            branch('Wrong code', 'The handoff is refused until the matching code is entered.'),
+            branch('Failed attempt', 'The driver records a reason. Return to queue clears the assignment.', 'Assign a driver'),
+          ],
+        }),
+        step('Record the activity', 'Output', 'Each status change and its activity entry commit in one transaction.', 'A complete, auditable delivery history.'),
+      ]),
+    ],
+    'grant-desk': [
+      path('Migrate and publish', 'From a legacy record to a live page that keeps every old URL working.', [
+        step('Import legacy records', 'Input', 'Import a JSON array of up to 50 records, each with a unique legacy path under /funding/.', 'New drafts in the content library.', {
+          branches: [
+            branch('A record fails validation', 'The whole batch is rejected so nothing half-imports.', 'Import legacy records'),
+            branch('Legacy URL already imported', 'That record is skipped on a repeat import.'),
+          ],
+        }),
+        step('Edit and preview', 'Screen', 'Change a draft and preview the public layout, unsaved edits included, in a new tab.', 'A reviewed draft.'),
+        step('Validate for publishing', 'Decision', 'Require a category, summary, valid dates, award, eligibility, and application details.', 'A publishable revision.', {
+          branches: [branch('Missing field or bad date', 'Publishing is blocked with the reason. A deadline cannot come before the opening date.', 'Edit and preview')],
+        }),
+        step('Publish with redirects', 'Output', 'Publish the revision. Previous slugs and the legacy path redirect permanently.', 'A live page reachable from every earlier URL.'),
+      ]),
+    ],
     'sukuk-capital': [
       path('Investment journey', 'Product flow from the published app and the portfolio engineering case study.', [
         step('Browse opportunities', 'Screen', 'Open the investment listings and compare the available Sukuk offerings.', 'An opportunity selected for review.'),
@@ -239,6 +373,18 @@
           branches: [branch('Status differs from the expected flow', 'Trace the update through the app and API before release.', 'Connect the mobile API')],
         }),
         step('Release the mobile changes', 'Output', 'Ship the verified cross-platform delivery updates.', 'A release that includes the driver flow changes.'),
+      ]),
+    ],
+    'crescent-ledger': [
+      path('Deposit and allocate', 'A test deposit moves through validation into the ledger and history.', [
+        step('Enter a deposit', 'Screen', 'Open the deposit dialog and enter a test amount.', 'An amount in integer fils.'),
+        step('Validate the amount', 'Decision', 'Reject invalid amounts and amounts outside the allowed limits.', 'A valid deposit.', {
+          branches: [branch('Invalid amount', 'The dialog explains the problem and the wallet is unchanged.', 'Enter a deposit')],
+        }),
+        step('Allocate to a holding', 'Action', 'Move part of the cash balance into a sukuk holding.', 'An allocation within the available cash.', {
+          branches: [branch('Insufficient funds', 'The allocation is refused and the balance stays the same.')],
+        }),
+        step('Update the ledger', 'Output', 'Balance, holdings, and history update together and reconcile to the starting balance.', 'A consistent wallet on phone and desktop widths.'),
       ]),
     ],
     'flutter-product-assessment': [

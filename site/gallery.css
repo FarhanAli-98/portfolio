@@ -1,0 +1,159 @@
+/* Project galleries and the workflow player (gallery.js). */
+/* Project galleries */
+.project-gallery {
+  --gallery-background: color-mix(in srgb, var(--project-color), #0b101b 92%);
+  min-width: 0;
+  padding: .72rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--gallery-background);
+}
+.project-gallery--spotlight {
+  align-self: center;
+  margin: clamp(.55rem, 1.9vw, 1.55rem) clamp(.6rem, 2vw, 1.6rem) clamp(.55rem, 1.9vw, 1.55rem) 0;
+  box-shadow: 0 16px 90px #0307147a;
+}
+.gallery-viewport {
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--project-color), #132039 76%);
+  border-radius: 8px;
+  background: #090f1b;
+  touch-action: pan-y;
+}
+.gallery-frame { min-width: 0; }
+.gallery-image { position: relative; display: grid; place-items: center; min-width: 0; }
+.gallery-image img { display: block; width: 100%; max-width: 100%; height: auto; }
+.gallery-image[data-kind="photo"] { aspect-ratio: 1.67; overflow: hidden; }
+.gallery-image[data-kind="photo"] img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.gallery-image[data-kind="photo"]:has(.gallery-metric)::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, #060a13ca, transparent 65%);
+}
+.gallery-image[data-kind="evidence"] { min-height: 8rem; }
+.gallery-image[data-kind="evidence"] img { max-height: 34rem; object-fit: contain; }
+.gallery-image[data-kind="portrait"] { padding: .8rem; min-height: 18rem; background: radial-gradient(ellipse at 50% 70%, #1b2d45, #0b1220 76%); }
+.gallery-image[data-kind="portrait"] img { width: auto; height: auto; max-height: 25rem; border-radius: 10px; box-shadow: 0 16px 32px #02050b9c; }
+.gallery-unavailable { padding: 1.3rem; text-align: center; color: var(--muted); }
+.gallery-metric {
+  position: absolute; z-index: 1; bottom: clamp(.65rem, 3vw, 1.45rem); left: clamp(.65rem, 3vw, 1.45rem);
+  display: grid; gap: .16rem; max-width: calc(100% - 1.3rem);
+  padding: .55rem .8rem;
+  border: 1px solid color-mix(in srgb, var(--project-color), #273550 55%);
+  border-radius: 8px; background: #0a111ded; color: var(--ink);
+}
+.gallery-metric-label, .workflow-kicker {
+  color: var(--project-color); font: 500 .78rem/1.35 var(--mono); letter-spacing: .035em;
+}
+.gallery-metric strong { font-size: clamp(1.28rem, 3vw, 2.15rem); letter-spacing: -.055em; line-height: 1.1; }
+.gallery-metric-note { font-size: .82rem; color: var(--muted); }
+.gallery-toolbar { display: flex; flex-wrap: wrap; gap: .42rem; align-items: center; margin: .68rem 0 .4rem; }
+.gallery-choices { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.gallery-turn, .gallery-choice, .workflow-play {
+  min-height: 36px; padding: .27rem .57rem;
+  border: 1px solid var(--line); border-radius: 6px; background: #0d1422;
+  color: var(--ink); font: 550 .86rem/1.35 var(--sans);
+}
+.gallery-turn:hover, .gallery-choice:hover, .workflow-play:hover { border-color: var(--project-color); }
+.gallery-choice[aria-pressed="true"] {
+  border-color: var(--project-color);
+  color: var(--project-color);
+  background: color-mix(in srgb, var(--project-color), #101727 88%);
+}
+.gallery-position { margin-left: auto; color: var(--muted); font: .8rem/1.4 var(--mono); }
+.gallery-caption { min-height: 1.4em; margin: .45rem .05rem 0; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+.gallery-caption a { color: var(--project-color); text-decoration: underline; text-underline-offset: .17em; }
+.workflow-demo, .gallery-overview {
+  position: relative; min-width: 0; padding: clamp(.85rem, 3vw, 1.55rem);
+  background: radial-gradient(ellipse at 80% 0%, color-mix(in srgb, var(--project-color), #142037 84%), transparent 75%), #0a1220;
+}
+.workflow-demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; align-content: start; }
+.workflow-output { min-height: 10.5rem; border-left: 2px solid var(--project-color); background: #0a101c92; padding: .72rem .95rem; border-radius: 0 8px 8px 0; }
+.workflow-title { margin: .36rem 0 .58rem; color: var(--ink); font-size: clamp(1.16rem, 2.45vw, 1.7rem); line-height: 1.18; font-weight: 680; letter-spacing: -.035em; }
+.workflow-play { justify-self: start; }
+.gallery-overview { min-height: 13rem; align-content: center; }
+.gallery-overview-steps { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: .65rem 0 0; }
+.gallery-overview-steps li { padding: .35rem .52rem; border: 1px solid var(--line); border-radius: 5px; color: var(--project-color); }
+#project-dialog .gallery-toolbar { margin: 0 0 .62rem; }
+#project-dialog .gallery-image[data-kind="evidence"] img { max-height: min(30rem, 50vh); }
+#project-dialog[data-gallery="Mobile"] .gallery-image[data-kind="portrait"] img { max-height: min(27rem, 56vh); }
+html[data-motion="running"] .gallery-viewport[data-direction="next"] .gallery-frame { animation: gallery-forward .34s var(--ease) both; }
+html[data-motion="running"] .gallery-viewport[data-direction="back"] .gallery-frame { animation: gallery-back .34s var(--ease) both; }
+html[data-motion="running"] .workflow-state { animation: workflow-in .32s var(--ease) both; }
+@keyframes gallery-forward { from { opacity: .38; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes gallery-back { from { opacity: .38; transform: translateX(-22px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes workflow-in { from { opacity: .36; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+html[data-motion="paused"] .workflow-play { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .project-gallery *, .project-gallery *::after { transition: none !important; animation: none !important; }
+  .workflow-play { display: none; }
+}
+@media (max-width: 660px) {
+  .project-gallery--spotlight { grid-row: 1; margin: .55rem; }
+  .gallery-turn, .gallery-choice, .workflow-play { min-height: 42px; }
+  .gallery-toolbar { display: grid; grid-template-columns: auto 1fr auto; }
+  .gallery-choices { grid-row: 2; grid-column: 1 / -1; }
+  .gallery-position { grid-row: 1; grid-column: 2; margin: auto; }
+}
+@media (max-width: 470px) {
+  .workflow-output { min-height: 0; }
+}
+.workflow-presentation.has-demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, .63fr); gap: .7rem; align-items: center; }
+.workflow-artboard {
+  position: relative; overflow: hidden; min-width: 0; min-height: 126px; padding: .56rem;
+  display: grid; gap: .35rem; align-items: stretch; border: 1px solid #2a3a52; border-radius: 7px; background: #0d1727;
+}
+.workflow-art-label { margin: 0; color: var(--project-color); font: .68rem/1.4 var(--mono); }
+.workflow-bars { display: flex; min-height: 78px; gap: .45rem; padding: .22rem .06rem .05rem; align-items: stretch; }
+.workflow-bar-column { flex: 1; position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: end; gap: .19rem; text-align: center; }
+.workflow-bar-column small { font: .61rem/1.3 var(--mono); white-space: nowrap; color: var(--muted); }
+.workflow-bar { height: var(--bar-height); max-height: 60px; width: 100%; border-radius: 3px 3px 0 0; min-height: 3px; background: color-mix(in srgb, var(--project-color), #121a30 39%); transform-origin: bottom; }
+.workflow-bar-column[data-forecast="true"] .workflow-bar { background: var(--project-color); }
+.workflow-bar-column[data-pending="true"] .workflow-bar { visibility: hidden; }
+.workflow-artboard[data-visualization="scan"] { min-height: 0; aspect-ratio: 1.7; display: block; padding: 0; }
+.workflow-artboard[data-visualization="scan"] img { width: 100%; height: 100%; object-fit: fill; }
+.workflow-scan-line { position: absolute; inset: 28% 0 auto; height: 1px; background: #97fced; box-shadow: 0 0 11px #87fcdf; }
+.workflow-sign-box { position: absolute; outline: 1px solid #7cf6dc; box-shadow: 0 0 6px #7cf6dc85; }
+.workflow-artboard[data-visualization="landmarks"] { min-height: 154px; background: radial-gradient(ellipse, #2b2451, #131b2f 65%); }
+.workflow-artboard[data-visualization="landmarks"] .workflow-art-label { align-self: end; text-align: center; }
+.workflow-face-shape { position: absolute; inset: 16% 31% 22%; border: 1px solid #9487d0; border-radius: 48%; background: #5548775e; }
+.workflow-landmark { position: absolute; width: 5px; height: 5px; border-radius: 50%; transform: translate(-50%, -50%); background: #e0d6ff; box-shadow: 0 0 9px #e5d0ff; }
+.workflow-artboard[data-visualization="lookbook"] { align-content: center; }
+.workflow-swatch { display: grid; grid-template-columns: 18px 1fr; align-items: center; gap: .44rem; min-height: 27px; }
+.workflow-swatch span { width: 17px; height: 20px; border-radius: 4px 4px 7px 7px; }
+.workflow-swatch p { margin: 0; font-size: .73rem; line-height: 1.2; }
+html[data-motion="running"] .workflow-artboard { animation: workflow-in .32s var(--ease) both; }
+html[data-motion="running"] .workflow-bar { animation: sample-in .48s var(--ease) both; }
+html[data-motion="running"] .workflow-scan-line { animation: scan 1.45s var(--ease) both; }
+@keyframes sample-in { from { transform: scaleY(.12); opacity: .35; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes scan { from { top: 7%; } to { top: 87%; } }
+@media (max-width: 460px) {
+  .workflow-presentation.has-demo { grid-template-columns: minmax(0, 1fr); }
+  .workflow-artboard { min-height: 112px; }
+}
+/* Connected steps and alternate paths in project workflows. */
+.wireflow {
+  container-type: inline-size;
+  gap: .72rem;
+  --wireflow-connector: #52657d;
+  --wireflow-branch: #ddc18c;
+  --wireflow-gap: 1.05rem;
+}
+.wireflow-toolbar, .wireflow-paths { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.wireflow-toolbar { justify-content: space-between; }
+.wireflow-path, .wireflow-jump {
+  min-height: 36px; padding: .3rem .58rem; border-radius: 6px; border: 1px solid var(--line);
+  color: var(--ink); background: #0d1422; font: 550 .85rem/1.35 var(--sans); text-align: left;
+}
+.wireflow-path[aria-pressed="true"], .wireflow-path:hover, .wireflow-jump:hover {
+  color: var(--project-color); border-color: var(--project-color);
+}
+.wireflow-scope, .wireflow-description { color: var(--muted); margin: 0; font-size: .91rem; line-height: 1.52; }
+.wireflow .workflow-output { min-height: 0; background: #0a111e; }
+.wireflow-result { margin: .7rem 0 .12rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .66rem; }
+.wireflow-result dt { color: var(--project-color); font-size: .82rem; font-weight: 650; }
+.wireflow-result dd { margin: 0; color: var(--ink); font-size: .9rem; }
+.wireflow-jump { margin-top: .66rem; }
+
+/* Live demo slide (demos/demos.css styles the demo itself) */
+.gallery-demo { padding: clamp(.9rem, 2.2vw, 1.3rem); border-radius: 12px; background: #0a0e16; }

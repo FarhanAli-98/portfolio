@@ -1,0 +1,97 @@
+{
+  "source": "traffic.onnx",
+  "source_sha256": "65c49fd88f49f3f258dc1b3173ed6de041779f017ad1723af090891a579d62dd",
+  "input": [
+    3,
+    224,
+    384
+  ],
+  "output": [
+    9,
+    28,
+    48
+  ],
+  "bytes": 443012,
+  "layers": [
+    {
+      "out": 16,
+      "in": 3,
+      "kernel": 3,
+      "stride": 2,
+      "pad": 1,
+      "activation": "silu",
+      "weights": 0,
+      "bias": 1728
+    },
+    {
+      "out": 24,
+      "in": 16,
+      "kernel": 3,
+      "stride": 2,
+      "pad": 1,
+      "activation": "silu",
+      "weights": 1792,
+      "bias": 15616
+    },
+    {
+      "out": 32,
+      "in": 24,
+      "kernel": 3,
+      "stride": 1,
+      "pad": 1,
+      "activation": "silu",
+      "weights": 15712,
+      "bias": 43360
+    },
+    {
+      "out": 48,
+      "in": 32,
+      "kernel": 3,
+      "stride": 2,
+      "pad": 1,
+      "activation": "silu",
+      "weights": 43488,
+      "bias": 98784
+    },
+    {
+      "out": 48,
+      "in": 48,
+      "kernel": 3,
+      "stride": 1,
+      "pad": 1,
+      "activation": "silu",
+      "weights": 98976,
+      "bias": 181920
+    },
+    {
+      "out": 64,
+      "in": 48,
+      "kernel": 3,
+      "stride": 1,
+      "pad": 1,
+      "activation": "silu",
+      "weights": 182112,
+      "bias": 292704
+    },
+    {
+      "out": 64,
+      "in": 64,
+      "kernel": 3,
+      "stride": 1,
+      "pad": 1,
+      "activation": "silu",
+      "weights": 292960,
+      "bias": 440416
+    },
+    {
+      "out": 9,
+      "in": 64,
+      "kernel": 1,
+      "stride": 1,
+      "pad": 0,
+      "activation": "none",
+      "weights": 440672,
+      "bias": 442976
+    }
+  ]
+}

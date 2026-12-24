@@ -1,0 +1,11 @@
+{
+  "name": "farhan-ali-portfolio",
+  "private": true,
+  "description": "Farhan Ali's portfolio site, published to GitHub Pages from site/.",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build:pages": "node scripts/build-project-pages.cjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
