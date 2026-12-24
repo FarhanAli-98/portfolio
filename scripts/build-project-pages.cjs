@@ -73,9 +73,11 @@ function page({ title, description, prefix, canonical, image, color, body, scrip
 ${absoluteImage ? `<meta property="og:image" content="${escape(absoluteImage)}">\n` : ''}<link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${prefix}project-pages.css?v=redesign">
-${styles.map(href => `<link rel="stylesheet" href="${prefix}${href}?v=redesign">\n`).join('')}${scripts.map(src => `<script src="${prefix}${src}?v=redesign" defer></script>\n`).join('')}</head>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400..700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${prefix}theme.css?v=theme">
+<link rel="stylesheet" href="${prefix}project-pages.css?v=theme">
+<script src="${prefix}theme-preview.js?v=theme"></script>
+${styles.map(href => `<link rel="stylesheet" href="${prefix}${href}?v=theme">\n`).join('')}${scripts.map(src => `<script src="${prefix}${src}?v=theme" defer></script>\n`).join('')}</head>
 <body${color ? ` style="--project-color: ${escape(color)}"` : ''}>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="page-header"><div class="page-shell"><a class="brand" href="${prefix}"><span class="mark" aria-hidden="true">fa.</span>Farhan Ali</a><nav aria-label="Site"><a href="${prefix}projects/">All projects</a><a href="${prefix}">Main portfolio</a><a class="contact-link" href="${prefix}#contact">Get in touch</a></nav></div></header>
