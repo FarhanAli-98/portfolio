@@ -1,158 +1,93 @@
 /* Colours and type for every page. Load this before any other stylesheet: the rest only use these tokens.
-   html[data-theme="…"] switches to one of the alternative themes below. */
+   Dark is the default; html[data-theme="light"] switches every page to the light palette. */
 :root {
   color-scheme: dark;
-  --page: #07090f;
-  --surface: #0b0f17;
-  --panel: #0f141e;
-  --raised: #141a26;
-  --well: #0a0e16;          /* recessed areas: charts, inputs, step notes */
-  --field: #070a10;         /* text inputs */
-  --media: #0b1019;         /* behind screenshots and photos */
-  --line: #1e2635;
-  --line-strong: #2b3547;
-  --ink: #edf1f7;
-  --muted: #9aa5b8;
-  --subtle: #6f7a8f;
-  --accent: #8fb6ff;
-  --accent-strong: #b7d0ff;
-  --accent-ink: #061024;
-  --good: #8ff0b8;
-  --warn: #ffd27a;
-  --bad: #ff9b9b;
+  --page: #050507;
+  --surface: #09090c;
+  --panel: #0e0e13;
+  --raised: #16161d;
+  --well: #0a0a0e;          /* recessed areas: charts, inputs, step notes */
+  --field: #070709;         /* text inputs */
+  --media: #0c0c12;         /* behind screenshots and photos */
+  --line: #1d1d25;
+  --line-strong: #2c2c37;
+  --ink: #f4f4f7;
+  --muted: #a3a3b0;
+  --subtle: #757583;
+  --accent: #a594ff;
+  --accent-strong: #c9bfff;
+  --accent-ink: #0d0820;
+  --good: #6ee7b7;
+  --warn: #fcd34d;
+  --bad: #fca5a5;
   --shadow: #000;
-  --tint: #ffffff0a;        /* hover wash */
-  --scrim: #04060bd6;       /* behind the case-study dialog */
+  --tint: #ffffff0b;        /* hover wash */
+  --scrim: #050507db;       /* behind the case-study dialog */
   --card-shadow: none;
-  --hero-art: .34;          /* opacity of the hero image; light themes hide it */
-  --hero-art-filter: none;
-  --hero-glow: none;
-  --glass: color-mix(in srgb, var(--page) 72%, transparent);
-  --glass-strong: color-mix(in srgb, var(--page) 90%, transparent);
-  /* Project colours are pastels. Text drawn in one mixes in this much --ink, so light themes stay readable. */
+  --glass: color-mix(in srgb, var(--page) 70%, transparent);
+  --glass-strong: color-mix(in srgb, var(--page) 88%, transparent);
+  /* Project colours are pastels. Text drawn in one mixes in this much --ink, so light pages stay readable. */
   --mix: 0%;
 
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Signature gradient, aurora glows and the particle network in the hero. */
+  --grad: linear-gradient(100deg, #c4b5fd 0%, #93b4ff 38%, #67e3f9 68%, #8bf0c0 100%);
+  --grad-strong: linear-gradient(100deg, #8b5cf6, #3b82f6 50%, #06b6d4);
+  --aurora-a: #6d4dff;
+  --aurora-b: #1f6bff;
+  --aurora-c: #00b4d8;
+  --aurora-d: #b43bff;
+  --aurora-strength: .5;
+  --particle: 220 225 255;  /* r g b */
+  --grain: .05;
+  --outline: #ffffff30;     /* outlined display type */
+
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --sans: Geist, "Segoe UI", system-ui, -apple-system, sans-serif;
-  --serif: Newsreader, Georgia, "Times New Roman", serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --ease: cubic-bezier(.22, .8, .3, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.76, 0, .24, 1);
   --project-color: var(--accent);
 }
 * { --project-ink: color-mix(in oklab, var(--project-color, var(--accent)), var(--ink) var(--mix)); }
 
-/* Paper: warm light pages, serif headings, terracotta accent. */
-html[data-theme="paper"] {
+html[data-theme="light"] {
   color-scheme: light;
-  --page: #f6f4ef;
-  --surface: #fbfaf7;
+  --page: #f7f7f4;
+  --surface: #fbfbf9;
   --panel: #ffffff;
-  --raised: #f0ede6;
-  --well: #f6f3ed;
+  --raised: #efefeb;
+  --well: #f3f3f0;
   --field: #ffffff;
-  --media: #efebe3;
-  --line: #e5e0d5;
-  --line-strong: #d4ccbc;
-  --ink: #1c1b18;
-  --muted: #5b5850;
-  --subtle: #716c63;
-  --accent: #b4532a;
-  --accent-strong: #933f1d;
+  --media: #ebebe7;
+  --line: #e4e4df;
+  --line-strong: #d0d0c9;
+  --ink: #0c0c10;
+  --muted: #52525c;
+  --subtle: #676772;
+  --accent: #5a3fd9;
+  --accent-strong: #4329bd;
   --accent-ink: #ffffff;
-  --good: #1f7a4d;
-  --warn: #946200;
-  --bad: #b3261e;
-  --shadow: #3d311f2e;
-  --tint: #1c1b180a;
-  --scrim: #1c1b1866;
-  --card-shadow: 0 1px 2px #3d311f0d, 0 12px 30px -20px #3d311f40;
-  --hero-art: 0;
-  --hero-glow: radial-gradient(ellipse 55% 75% at 88% 12%, #b4532a14, transparent 70%);
-  --glass: color-mix(in srgb, var(--page) 82%, transparent);
-  --glass-strong: color-mix(in srgb, var(--page) 94%, transparent);
+  --good: #047857;
+  --warn: #a15c07;
+  --bad: #b91c1c;
+  --shadow: #1d1b3a2e;
+  --tint: #0c0c100a;
+  --scrim: #0c0c1066;
+  --card-shadow: 0 1px 2px #1d1b3a0d, 0 18px 40px -26px #1d1b3a47;
+  --glass: color-mix(in srgb, var(--page) 78%, transparent);
+  --glass-strong: color-mix(in srgb, var(--page) 92%, transparent);
   --mix: 52%;
+  --grad: linear-gradient(100deg, #6d28d9 0%, #2563eb 42%, #0e7490 72%, #047857 100%);
+  --grad-strong: linear-gradient(100deg, #7c3aed, #2563eb 50%, #0891b2);
+  --aurora-a: #a18bff;
+  --aurora-b: #7fb2ff;
+  --aurora-c: #6fe3f2;
+  --aurora-d: #f0a8ff;
+  --aurora-strength: .45;
+  --particle: 60 60 110;
+  --grain: .03;
+  --outline: #0c0c1033;
 }
-html[data-theme="paper"] :is(h1, h2):not(.hero-card h2) { font-family: var(--serif); font-weight: 520; letter-spacing: -.018em; }
-html[data-theme="paper"] .hero h1 { font-weight: 480; letter-spacing: -.03em; }
-
-/* Slate: cool light pages, crisp sans-serif, blue accent. */
-html[data-theme="slate"] {
-  color-scheme: light;
-  --page: #f4f6fa;
-  --surface: #ffffff;
-  --panel: #ffffff;
-  --raised: #eef2f8;
-  --well: #f5f7fb;
-  --field: #ffffff;
-  --media: #eef2f7;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
-  --ink: #0f172a;
-  --muted: #475569;
-  --subtle: #5f6b80;
-  --accent: #2557d6;
-  --accent-strong: #1d46b0;
-  --accent-ink: #ffffff;
-  --good: #0b7a53;
-  --warn: #a16207;
-  --bad: #c2281f;
-  --shadow: #0f172a29;
-  --tint: #0f172a0a;
-  --scrim: #0f172a73;
-  --card-shadow: 0 1px 2px #0f172a0f, 0 10px 28px -18px #0f172a38;
-  --hero-art: 0;
-  --hero-glow: radial-gradient(ellipse 55% 75% at 88% 10%, #2557d612, transparent 70%);
-  --glass: color-mix(in srgb, var(--page) 82%, transparent);
-  --glass-strong: color-mix(in srgb, var(--page) 94%, transparent);
-  --mix: 52%;
-}
-
-/* The light themes use their one accent everywhere instead of a pastel per project
-   (!important outranks the per-project colours set inline). */
-html[data-theme="paper"] *, html[data-theme="slate"] * { --project-color: var(--accent) !important; --project-ink: var(--accent); }
-
-/* Graphite: neutral dark, no blue cast, amber accent. */
-html[data-theme="graphite"] {
-  --page: #0b0b0c;
-  --surface: #101012;
-  --panel: #141416;
-  --raised: #1b1b1e;
-  --well: #0e0e10;
-  --field: #0a0a0b;
-  --media: #121214;
-  --line: #232326;
-  --line-strong: #323238;
-  --ink: #f4f4f5;
-  --muted: #a1a1aa;
-  --subtle: #80808a;
-  --accent: #f2b544;
-  --accent-strong: #f7c96e;
-  --accent-ink: #1a1203;
-  --good: #5ee0a0;
-  --warn: #f2b544;
-  --bad: #ff8f8f;
-  --scrim: #000000cc;
-  --hero-art: .2;
-  --hero-art-filter: grayscale(1) contrast(1.1);
-}
-
-/* Theme picker, shown only by theme-preview.js on this computer. */
-.theme-preview {
-  position: fixed; z-index: 50; left: 50%; bottom: 1rem; translate: -50% 0;
-  display: flex; align-items: center; gap: .25rem; padding: .35rem;
-  border: 1px solid var(--line-strong); border-radius: 12px;
-  background: color-mix(in srgb, var(--panel) 92%, transparent); color: var(--muted);
-  box-shadow: 0 18px 40px -16px var(--shadow); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  font: 500 .84rem/1.2 var(--sans);
-}
-.theme-preview span { padding: 0 .5rem; font: 500 .68rem/1.2 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
-.theme-preview button {
-  min-height: 34px; padding: .3rem .75rem; border: 1px solid transparent; border-radius: 8px;
-  background: transparent; color: var(--ink); font: inherit; cursor: pointer;
-}
-.theme-preview button:hover { background: var(--tint); }
-.theme-preview button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
-@media (max-width: 560px) {
-  .theme-preview { bottom: .6rem; }
-  .theme-preview span { display: none; }
-  .theme-preview button { padding-inline: .55rem; }
-}
+/* Pastel project colours turn muddy when darkened, so light pages draw project text in the accent instead. */
+html[data-theme="light"] * { --project-ink: var(--accent); }

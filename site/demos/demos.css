@@ -24,6 +24,7 @@
 .demo-field output { color: var(--ink); font-family: var(--mono); }
 .demo-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .demo-actions .button-primary { background: var(--project-ink); }
+.demo-actions .button-primary:hover, .demo-ask .button-primary:hover { color: var(--page); filter: brightness(1.1); }
 .demo-error { padding: .55rem .75rem; border: 1px solid color-mix(in srgb, var(--bad) 40%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--bad) 12%, var(--panel)); color: color-mix(in oklab, var(--bad), var(--ink) 35%); font-size: .88rem; }
 
 /* Forecast output */
