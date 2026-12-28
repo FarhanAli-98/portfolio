@@ -1,0 +1,93 @@
+/* Colours and type for every page. Load this before any other stylesheet: the rest only use these tokens.
+   Dark is the default; html[data-theme="light"] switches every page to the light palette. */
+:root {
+  color-scheme: dark;
+  --page: #050507;
+  --surface: #09090c;
+  --panel: #0e0e13;
+  --raised: #16161d;
+  --well: #0a0a0e;          /* recessed areas: charts, inputs, step notes */
+  --field: #070709;         /* text inputs */
+  --media: #0c0c12;         /* behind screenshots and photos */
+  --line: #1d1d25;
+  --line-strong: #2c2c37;
+  --ink: #f4f4f7;
+  --muted: #a3a3b0;
+  --subtle: #757583;
+  --accent: #a594ff;
+  --accent-strong: #c9bfff;
+  --accent-ink: #0d0820;
+  --good: #6ee7b7;
+  --warn: #fcd34d;
+  --bad: #fca5a5;
+  --shadow: #000;
+  --tint: #ffffff0b;        /* hover wash */
+  --scrim: #050507db;       /* behind the case-study dialog */
+  --card-shadow: none;
+  --glass: color-mix(in srgb, var(--page) 70%, transparent);
+  --glass-strong: color-mix(in srgb, var(--page) 88%, transparent);
+  /* Project colours are pastels. Text drawn in one mixes in this much --ink, so light pages stay readable. */
+  --mix: 0%;
+
+  /* Signature gradient, aurora glows and the particle network in the hero. */
+  --grad: linear-gradient(100deg, #c4b5fd 0%, #93b4ff 38%, #67e3f9 68%, #8bf0c0 100%);
+  --grad-strong: linear-gradient(100deg, #8b5cf6, #3b82f6 50%, #06b6d4);
+  --aurora-a: #6d4dff;
+  --aurora-b: #1f6bff;
+  --aurora-c: #00b4d8;
+  --aurora-d: #b43bff;
+  --aurora-strength: .5;
+  --particle: 220 225 255;  /* r g b */
+  --grain: .05;
+  --outline: #ffffff30;     /* outlined display type */
+
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: Geist, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --ease: cubic-bezier(.22, .8, .3, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.76, 0, .24, 1);
+  --project-color: var(--accent);
+}
+* { --project-ink: color-mix(in oklab, var(--project-color, var(--accent)), var(--ink) var(--mix)); }
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --page: #f7f7f4;
+  --surface: #fbfbf9;
+  --panel: #ffffff;
+  --raised: #efefeb;
+  --well: #f3f3f0;
+  --field: #ffffff;
+  --media: #ebebe7;
+  --line: #e4e4df;
+  --line-strong: #d0d0c9;
+  --ink: #0c0c10;
+  --muted: #52525c;
+  --subtle: #676772;
+  --accent: #5a3fd9;
+  --accent-strong: #4329bd;
+  --accent-ink: #ffffff;
+  --good: #047857;
+  --warn: #a15c07;
+  --bad: #b91c1c;
+  --shadow: #1d1b3a2e;
+  --tint: #0c0c100a;
+  --scrim: #0c0c1066;
+  --card-shadow: 0 1px 2px #1d1b3a0d, 0 18px 40px -26px #1d1b3a47;
+  --glass: color-mix(in srgb, var(--page) 78%, transparent);
+  --glass-strong: color-mix(in srgb, var(--page) 92%, transparent);
+  --mix: 52%;
+  --grad: linear-gradient(100deg, #6d28d9 0%, #2563eb 42%, #0e7490 72%, #047857 100%);
+  --grad-strong: linear-gradient(100deg, #7c3aed, #2563eb 50%, #0891b2);
+  --aurora-a: #a18bff;
+  --aurora-b: #7fb2ff;
+  --aurora-c: #6fe3f2;
+  --aurora-d: #f0a8ff;
+  --aurora-strength: .45;
+  --particle: 60 60 110;
+  --grain: .03;
+  --outline: #0c0c1033;
+}
+/* Pastel project colours turn muddy when darkened, so light pages draw project text in the accent instead. */
+html[data-theme="light"] * { --project-ink: var(--accent); }

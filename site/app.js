@@ -490,24 +490,6 @@
     });
   }
 
-  // --- Reveal on scroll ----------------------------------------------------------------------------
-  function setupReveal() {
-    if (root.dataset.motion === 'paused' || !('IntersectionObserver' in window)) return;
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.remove('pending');
-        observer.unobserve(entry.target);
-      }
-    }, { threshold: 0.08 });
-    for (const target of document.querySelectorAll('.reveal')) {
-      const box = target.getBoundingClientRect();
-      if (box.top < window.innerHeight && box.bottom > 0) continue;
-      target.classList.add('pending');
-      observer.observe(target);
-    }
-  }
-
   function setupStats() {
     const source = projects.filter(ownSource).length;
     const sourceStat = document.querySelector('[data-stat="source"]');
@@ -527,5 +509,4 @@
     if (linked) openProject(linked);
   }
   setupHero();
-  setupReveal();
 })();

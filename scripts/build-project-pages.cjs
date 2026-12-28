@@ -55,6 +55,9 @@ const categories = [
   { category: 'Mobile', id: 'mobile-engineering', section: 'mobile', label: 'Mobile engineering', projects: [] },
 ];
 
+const themeIcons = '<svg class="icon-sun" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.2v1.6m0 12.4v1.6M2.2 10h1.6m12.4 0h1.6M4.5 4.5l1.1 1.1m8.8 8.8 1.1 1.1m0-11-1.1 1.1m-8.8 8.8-1.1 1.1"/></svg>'
+  + '<svg class="icon-moon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M16.4 12.3A6.8 6.8 0 0 1 7.7 3.6a6.8 6.8 0 1 0 8.7 8.7Z"/></svg>';
+
 function page({ title, description, prefix, canonical, image, color, body, scripts = [], styles = [] }) {
   const absoluteImage = image && (image.startsWith('https://') ? image : origin + image);
   return `<!doctype html>
@@ -64,7 +67,8 @@ function page({ title, description, prefix, canonical, image, color, body, scrip
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} | Farhan Ali</title>
 <meta name="description" content="${escape(description)}">
-<meta name="theme-color" content="#07090f">
+<meta name="theme-color" content="#050507">
+<meta name="color-scheme" content="dark light">
 <link rel="canonical" href="${escape(origin + canonical)}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${escape(title)} | Farhan Ali">
@@ -73,13 +77,18 @@ function page({ title, description, prefix, canonical, image, color, body, scrip
 ${absoluteImage ? `<meta property="og:image" content="${escape(absoluteImage)}">\n` : ''}<link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${prefix}project-pages.css?v=redesign">
-${styles.map(href => `<link rel="stylesheet" href="${prefix}${href}?v=redesign">\n`).join('')}${scripts.map(src => `<script src="${prefix}${src}?v=redesign" defer></script>\n`).join('')}</head>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${prefix}theme.css?v=motion">
+<link rel="stylesheet" href="${prefix}project-pages.css?v=motion">
+<link rel="stylesheet" href="${prefix}motion.css?v=motion">
+<script>(function(){var r=document.documentElement,p=false;r.classList.add('js');if(location.hash)r.classList.add('hash-landing');try{var t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')r.dataset.theme=t;p=localStorage.getItem('portfolio-motion')==='paused';}catch(e){}if(!p&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)p=true;r.dataset.motion=p?'paused':'running';})();</script>
+${styles.map(href => `<link rel="stylesheet" href="${prefix}${href}?v=motion">\n`).join('')}${[...scripts, 'motion.js'].map(src => `<script src="${prefix}${src}?v=motion" defer></script>\n`).join('')}</head>
 <body${color ? ` style="--project-color: ${escape(color)}"` : ''}>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="page-header"><div class="page-shell"><a class="brand" href="${prefix}"><span class="mark" aria-hidden="true">fa.</span>Farhan Ali</a><nav aria-label="Site"><a href="${prefix}projects/">All projects</a><a href="${prefix}">Main portfolio</a><a class="contact-link" href="${prefix}#contact">Get in touch</a></nav></div></header>
-<main id="main" class="page-shell">${body}</main>
+<header class="page-header" id="site-header"><div class="page-shell"><a class="brand" href="${prefix}"><span class="mark" aria-hidden="true">fa.</span><span class="brand-name">Farhan Ali</span></a><nav aria-label="Site"><a href="${prefix}projects/">All projects</a><a class="nav-home" href="${prefix}">Main portfolio</a><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light theme" hidden>${themeIcons}</button><a class="contact-link" href="${prefix}#contact">Get in touch</a></nav></div></header>
+<main id="main" class="page-shell">${body}
+<aside class="page-cta" data-reveal><p class="eyebrow">Work together</p><h2>Tell me what you’re <em>building</em>.</h2><div class="page-actions"><a class="button button-primary" href="mailto:farhanalidev1@gmail.com">farhanalidev1@gmail.com</a><a class="button button-quiet" href="${prefix}#contact">More ways to reach me</a></div></aside></main>
 <footer class="page-footer"><div class="page-shell"><span>Farhan Ali · Software engineer</span><nav aria-label="Elsewhere"><a href="https://github.com/FarhanAli-98">GitHub</a><a href="https://www.linkedin.com/in/farhan-a-64a254209/">LinkedIn</a><a href="mailto:farhanalidev1@gmail.com">Email</a></nav></div></footer>
 </body>
 </html>
@@ -106,7 +115,7 @@ function renderImage(slide) {
     assert.equal(new URL(credit[i + 1]).protocol, 'https:');
     credits.push(`<a href="${escape(credit[i + 1])}">${escape(credit[i])}</a>`);
   }
-  return `<figure class="project-figure ${slide.kind === 'portrait' || slide.kind === 'photo' ? slide.kind : ''}">
+  return `<figure class="project-figure ${slide.kind === 'portrait' || slide.kind === 'photo' ? slide.kind : ''}" data-reveal>
 <a class="full-image" href="${imageSource(slide.src, '../../')}" aria-label="Open full image: ${escape(label)}"><img loading="lazy" decoding="async" src="${imageSource(slide.src, '../../')}" alt="${escape(alt)}"></a>
 <figcaption><strong>${escape(label)}</strong><p>${escape(caption)}</p>${credits.length ? `<p class="credits">${credits.join(' · ')}</p>` : ''}</figcaption>
 </figure>`;
@@ -148,7 +157,7 @@ function renderPath(path, index) {
 <p>${escape(step.detail)}</p>${step.output ? `<p class="step-output"><strong>Result</strong> ${escape(step.output)}</p>` : ''}</div>
 ${branches.length ? `<ul class="flow-branches" aria-label="Alternate paths">${branches.join('')}</ul>` : ''}</li>`;
   });
-  return `<article class="flow-path" id="${pathId}"><h3>${escape(path.label)}</h3><p>${escape(path.scope)}</p><ol role="list">${steps.join('')}</ol></article>`;
+  return `<article class="flow-path" id="${pathId}" data-reveal><h3>${escape(path.label)}</h3><p>${escape(path.scope)}</p><ol role="list">${steps.join('')}</ol></article>`;
 }
 
 for (const [id, slug] of Object.entries(routes)) {
@@ -191,10 +200,10 @@ for (const [id, slug] of Object.entries(routes)) {
 <div class="page-actions">${actions}</div>
 </header>
 <nav class="page-links jump-links" aria-label="Case study links">${live ? '<a href="#demo">Live demo</a>' : ''}<a href="#images">Project images</a><a href="#workflow">Workflow diagrams</a><a href="#resources">Project resources</a><a href="${interactive}">Interactive case study</a></nav>
-${live ? `<section class="page-section" aria-labelledby="demo"><h2 id="demo">Live demo</h2><p class="section-note">The published model, running in your browser. Nothing you enter leaves this page.</p>
+${live ? `<section class="page-section" aria-labelledby="demo" data-reveal><h2 id="demo">Live demo</h2><p class="section-note">The published model, running in your browser. Nothing you enter leaves this page.</p>
 <div class="page-demo" data-demo="${escape(id)}"><noscript><p>Turn on JavaScript to run this demo.</p></noscript></div></section>` : ''}
 <section class="page-section" aria-labelledby="how"><h2 id="how">${escape(story.heading)}</h2>
-<dl class="story-points">${story.points.map(([label, detail]) => `<div class="story-point"><dt>${escape(label)}</dt><dd>${escape(detail)}</dd></div>`).join('')}</dl></section>
+<dl class="story-points" data-reveal="stagger">${story.points.map(([label, detail]) => `<div class="story-point"><dt>${escape(label)}</dt><dd>${escape(detail)}</dd></div>`).join('')}</dl></section>
 <section class="page-section" aria-labelledby="images"><h2 id="images">Project images</h2>
 ${renderImages(slides)}</section>
 <section class="page-section" aria-labelledby="workflow"><h2 id="workflow">Workflow diagrams</h2>
@@ -206,7 +215,7 @@ ${paths.map(renderPath).join('')}
 <ul class="resource-list"><li><a href="${interactive}">Open the interactive case study</a></li>${links}</ul>
 </section>`,
   }));
-  group.projects.push(`<li><a class="directory-card ${cover.kind === 'portrait' ? 'portrait' : ''}" href="${slug}/" style="--project-color: ${escape(story.color)}"><img loading="lazy" decoding="async" src="${imageSource(cover.src, '../')}" alt=""><div><span class="card-meta">${escape(project.status)}${live ? ' · Live demo' : ''}</span><h3>${escape(project.title)}</h3><p>${escape(project.description)}</p></div></a></li>`);
+  group.projects.push(`<li data-reveal><a class="directory-card ${cover.kind === 'portrait' ? 'portrait' : ''}" href="${slug}/" style="--project-color: ${escape(story.color)}" data-spotlight><img loading="lazy" decoding="async" src="${imageSource(cover.src, '../')}" alt=""><div><span class="card-meta">${escape(project.status)}${live ? ' · Live demo' : ''}</span><h3>${escape(project.title)}</h3><p>${escape(project.description)}</p></div></a></li>`);
 }
 
 write('', page({

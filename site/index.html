@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Farhan Ali — Software Engineer · Mobile, Backend &amp; Applied ML</title>
   <meta name="description" content="Farhan Ali is a software engineer in Pakistan who builds Flutter apps, backend services, and applied machine learning. Explore published apps, runnable projects with public source code, and live models that run in your browser.">
-  <meta name="theme-color" content="#07090f">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050507">
+  <meta name="color-scheme" content="dark light">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Farhan Ali — Software Engineer · Mobile, Backend &amp; Applied ML">
   <meta property="og:description" content="Published Flutter apps, runnable web and backend projects, and machine learning models you can try in the browser.">
@@ -20,22 +20,44 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=redesign">
-  <link rel="stylesheet" href="gallery.css?v=redesign">
-  <link rel="stylesheet" href="flowchart.css?v=redesign">
-  <link rel="stylesheet" href="demos/demos.css?v=redesign">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css?v=motion">
+  <link rel="stylesheet" href="styles.css?v=motion">
+  <link rel="stylesheet" href="motion.css?v=motion">
+  <link rel="stylesheet" href="gallery.css?v=motion">
+  <link rel="stylesheet" href="flowchart.css?v=motion">
+  <link rel="stylesheet" href="demos/demos.css?v=motion">
   <!-- Redirects ?project= links from CVs to the permanent project pages. Keep this script first and synchronous. -->
   <script src="project-permalinks.js"></script>
-  <script src="projects.js?v=redesign" defer></script>
-  <script src="project-stories.js?v=redesign" defer></script>
-  <script src="project-galleries.js?v=redesign" defer></script>
-  <script src="project-flows.js?v=redesign" defer></script>
-  <script src="flowchart.js?v=redesign" defer></script>
-  <script src="demos/models.js?v=redesign" defer></script>
-  <script src="demos/demos.js?v=redesign" defer></script>
-  <script src="gallery.js?v=redesign" defer></script>
-  <script src="app.js?v=redesign" defer></script>
+  <!-- Theme, motion preference and the once-per-visit intro, set before the first paint so nothing flashes. -->
+  <script>
+    (function () {
+      var root = document.documentElement, paused = false, seen = true;
+      root.classList.add('js');
+      // A #section link jumps straight to its section; motion.js turns smooth scrolling back on after.
+      if (location.hash) root.classList.add('hash-landing');
+      try {
+        var theme = localStorage.getItem('portfolio-theme');
+        if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+        paused = localStorage.getItem('portfolio-motion') === 'paused';
+      } catch (e) { /* storage disabled */ }
+      if (!paused && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) paused = true;
+      root.dataset.motion = paused ? 'paused' : 'running';
+      try { seen = sessionStorage.getItem('portfolio-intro') === '1'; sessionStorage.setItem('portfolio-intro', '1'); } catch (e) { /* storage disabled */ }
+      // Only a plain first visit gets the intro; CV links with #mobile or ?project= go straight to their content.
+      if (!seen && !paused && !location.hash && !/[?&]project=/.test(location.search)) root.classList.add('has-intro');
+    })();
+  </script>
+  <script src="projects.js?v=motion" defer></script>
+  <script src="project-stories.js?v=motion" defer></script>
+  <script src="project-galleries.js?v=motion" defer></script>
+  <script src="project-flows.js?v=motion" defer></script>
+  <script src="flowchart.js?v=motion" defer></script>
+  <script src="demos/models.js?v=motion" defer></script>
+  <script src="demos/demos.js?v=motion" defer></script>
+  <script src="gallery.js?v=motion" defer></script>
+  <script src="app.js?v=motion" defer></script>
+  <script src="motion.js?v=motion" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,10 +73,17 @@
   </script>
 </head>
 <body>
+  <div class="intro" aria-hidden="true">
+    <p class="intro-name"><span>Farhan</span> <span>Ali</span></p>
+    <p class="intro-count"><span class="intro-number"></span><span>%</span></p>
+    <p class="intro-role">Software engineer · Mobile · Backend · Applied ML</p>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header" id="site-header">
-    <div class="shell header-inner">
-      <a class="wordmark" href="./" aria-label="Farhan Ali, home"><span class="mark" aria-hidden="true">fa.</span><span>Farhan Ali</span></a>
+    <div class="header-inner">
+      <a class="wordmark" href="./" aria-label="Farhan Ali, home"><span class="mark" aria-hidden="true">fa.</span><span class="wordmark-name">Farhan Ali</span></a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="#lab">Live lab</a>
@@ -63,86 +92,139 @@
         <a href="#about">About</a>
       </nav>
       <div class="header-actions">
-        <button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="false" hidden>
-          <svg class="motion-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path class="icon-pause" d="M7 5v10m6-10v10"/><path class="icon-play" d="m7 5 8 5-8 5z"/></svg>
-          <span id="motion-label">Pause motion</span>
+        <button type="button" id="theme-toggle" class="icon-button" aria-label="Switch to light theme" hidden>
+          <svg class="icon-sun" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.2v1.6m0 12.4v1.6M2.2 10h1.6m12.4 0h1.6M4.5 4.5l1.1 1.1m8.8 8.8 1.1 1.1m0-11-1.1 1.1m-8.8 8.8-1.1 1.1"/></svg>
+          <svg class="icon-moon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M16.4 12.3A6.8 6.8 0 0 1 7.7 3.6a6.8 6.8 0 1 0 8.7 8.7Z"/></svg>
         </button>
-        <a class="button button-primary button-small" href="#contact">Get in touch</a>
+        <button type="button" id="motion-toggle" class="icon-button motion-toggle" aria-pressed="false" hidden>
+          <svg class="motion-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path class="icon-pause" d="M7 5v10m6-10v10"/><path class="icon-play" d="m7 5 8 5-8 5z"/></svg>
+          <span id="motion-label" class="sr-only">Pause motion</span>
+        </button>
+        <a class="button button-primary button-small header-cta" href="#contact" data-magnetic>Let’s talk</a>
+        <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" hidden>
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+          <span class="sr-only">Menu</span>
+        </button>
       </div>
     </div>
   </header>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="#work"><span>01</span>Work</a>
+      <a href="#lab"><span>02</span>Live lab</a>
+      <a href="#mobile"><span>03</span>Mobile apps</a>
+      <a href="#experience"><span>04</span>Experience</a>
+      <a href="#skills"><span>05</span>Skills</a>
+      <a href="#about"><span>06</span>About</a>
+      <a href="#contact"><span>07</span>Contact</a>
+    </nav>
+    <p class="mobile-menu-foot"><a href="mailto:farhanalidev1@gmail.com">farhanalidev1@gmail.com</a></p>
+  </div>
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-backdrop" aria-hidden="true">
-        <img src="assets/galaxy.webp" alt="" width="1586" height="992" fetchpriority="high">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="aurora"><span></span><span></span><span></span><span></span></div>
+        <div class="hero-lines"></div>
+        <canvas class="hero-network" id="hero-network"></canvas>
       </div>
-      <div class="shell hero-grid">
+      <div class="shell hero-layout">
         <div class="hero-copy">
-          <p class="eyebrow">Software engineer · Pakistan</p>
-          <h1 id="hero-title">Farhan Ali<span>.</span></h1>
-          <p class="hero-role">Mobile apps, backend services, and applied machine learning.</p>
-          <p class="hero-lede">I build and ship production software: Flutter apps on the App Store and Google Play, payment and banking integrations, and models that run where people use them. Every project here links to its source or a case study, and five models run live in your browser.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#lab">Try the live models</a>
-            <a class="button button-quiet" href="#work">Browse all projects</a>
+          <p class="hero-badge" data-in style="--d: .05s"><span class="pulse" aria-hidden="true"></span>Software engineer · Pakistan</p>
+          <h1 id="hero-title" class="hero-name"><span class="word"><span style="--d: .12s">Farhan</span></span> <span class="word"><span style="--d: .22s">Ali<span class="hero-dot">.</span></span></span></h1>
+          <p class="hero-role" data-in style="--d: .45s">I build
+            <span class="rotator" aria-hidden="true"><span>Flutter apps</span><span>backend services</span><span>payment integrations</span><span>ML models</span></span><span class="sr-only">Flutter apps, backend services, payment integrations and machine learning models</span></p>
+          <p class="hero-lede" data-in style="--d: .55s">Production software for fintech, consumer apps, and logistics: Flutter apps on the App Store and Google Play, payment and banking integrations, and models that run where people use them. Every project links to its source or a case study, and five models run live in your browser.</p>
+          <div class="hero-actions" data-in style="--d: .65s">
+            <a class="button button-primary button-glow" href="#lab" data-magnetic>Try the live models <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a>
+            <a class="button button-quiet" href="#work" data-magnetic>Browse all projects</a>
           </div>
-          <dl class="hero-stats">
-            <div><dt>years shipping production software</dt><dd>4+</dd></div>
-            <div><dt>published apps I’ve worked on</dt><dd>5</dd></div>
-            <div><dt>projects with public source</dt><dd data-stat="source">16</dd></div>
-            <div><dt>models you can run here</dt><dd data-stat="demos">5</dd></div>
+          <dl class="hero-stats" data-in style="--d: .75s">
+            <div><dt>years shipping production software</dt><dd data-count>5+</dd></div>
+            <div><dt>published apps I’ve worked on</dt><dd data-count>5</dd></div>
+            <div><dt>projects with public source</dt><dd data-stat="source" data-count>16</dd></div>
+            <div><dt>models you can run here</dt><dd data-stat="demos" data-count>5</dd></div>
           </dl>
         </div>
 
-        <aside class="hero-card" aria-labelledby="hero-card-title">
-          <div class="hero-card-head">
-            <span class="live-pill">Live model</span>
-            <span class="hero-card-source">crop.json · Ridge</span>
+        <div class="hero-stage" id="hero-stage" data-in style="--d: .5s">
+          <div class="hero-phone" data-depth="14" aria-hidden="true">
+            <div class="phone">
+              <div class="phone-screen">
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ac/6d/6f/ac6d6f81-7aa8-9993-d735-159bcb97bd3c/3241dd0b-3cb3-4c54-a690-79b157d5b7b8_5_5_5.png/392x696bb.png" alt="" width="392" height="696" fetchpriority="high">
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/37/74/fb/3774fb3d-f622-ad3e-770e-7f7912aa86fb/f74aee49-841e-4f4b-9f21-0e367a712158_Frame_1.png/392x696bb.png" alt="" width="392" height="696" decoding="async">
+                <img src="https://play-lh.googleusercontent.com/iAsjSc_8XerO-fgLfk6VMeKD8Ofr2mLdr1vKlf02xpXcC7MamwcDxGOLG1Tvgg2JEkiFubHHSi3LC6w9FVev=w600-h1000" alt="" width="600" height="1000" decoding="async">
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7a/2f/69/7a2f694c-4b2e-e321-dc88-9da3adc0ecb3/01-postbox.png/320x480bb.jpg" alt="" width="320" height="480" decoding="async">
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b5/19/2a/b5192a5b-1ff7-803c-78a1-59efe08a2b94/66038ebf-d1dd-4f2e-b28a-d00ae812d82f_5_5_3.png/392x696bb.png" alt="" width="392" height="696" decoding="async">
+              </div>
+            </div>
+            <p class="phone-caption"><span>Sukuk Capital</span><span>Entertainment</span><span>Quit Must</span><span>Letterbird</span><span>Sukuk Capital</span></p>
           </div>
-          <h2 id="hero-card-title">Cereal yield forecast, <span id="hero-card-place">Pakistan 2024</span></h2>
-          <p class="hero-card-figure">Estimated from the five preceding harvests, in your browser.</p>
-          <div class="hero-card-choices" id="hero-card-choices" role="group" aria-label="Choose a country"></div>
-          <p class="hero-card-value"><strong id="hero-forecast">3,624</strong><span>kg/ha</span></p>
-          <p class="hero-card-range" id="hero-range">Likely range 3,210–3,951 kg/ha</p>
-          <svg class="hero-chart" id="hero-chart" viewBox="0 0 320 132" role="img" aria-label="Observed and forecast cereal yields for 2019 to 2024"></svg>
-          <p class="hero-legend" aria-hidden="true"><span class="key-observed">Recorded</span><span class="key-forecast">Forecast</span><span class="key-range">Likely range</span></p>
-          <div class="hero-card-foot">
-            <span id="hero-observed">Recorded harvest: 3,621 kg/ha</span>
-            <a class="text-link" href="#lab" data-lab="ml-crop">Open in the lab</a>
-          </div>
-        </aside>
+
+          <aside class="hero-card" data-depth="26" aria-labelledby="hero-card-title">
+            <div class="hero-card-head">
+              <span class="live-pill">Live model</span>
+              <span class="hero-card-source">crop.json · Ridge</span>
+            </div>
+            <h2 id="hero-card-title">Cereal yield forecast, <span id="hero-card-place">Pakistan 2024</span></h2>
+            <p class="hero-card-figure">Estimated from the five preceding harvests, in your browser.</p>
+            <div class="hero-card-choices" id="hero-card-choices" role="group" aria-label="Choose a country"></div>
+            <p class="hero-card-value"><strong id="hero-forecast">3,624</strong><span>kg/ha</span></p>
+            <p class="hero-card-range" id="hero-range">Likely range 3,210–3,951 kg/ha</p>
+            <svg class="hero-chart" id="hero-chart" viewBox="0 0 320 132" role="img" aria-label="Observed and forecast cereal yields for 2019 to 2024"></svg>
+            <p class="hero-legend" aria-hidden="true"><span class="key-observed">Recorded</span><span class="key-forecast">Forecast</span><span class="key-range">Likely range</span></p>
+            <div class="hero-card-foot">
+              <span id="hero-observed">Recorded harvest: 3,621 kg/ha</span>
+              <a class="text-link" href="#lab" data-lab="ml-crop">Open in the lab</a>
+            </div>
+          </aside>
+
+          <span class="float-tag float-tag--a" data-depth="40" aria-hidden="true"><i></i>Flutter · Dart</span>
+          <span class="float-tag float-tag--b" data-depth="34" aria-hidden="true"><i></i>PyTorch → ONNX</span>
+          <span class="float-tag float-tag--c" data-depth="48" aria-hidden="true"><i></i>Node.js · TypeScript</span>
+        </div>
       </div>
+      <a class="scroll-cue" href="#work"><span class="scroll-cue-track" aria-hidden="true"><span></span></span>Scroll to explore</a>
     </section>
 
-    <section class="band" aria-label="Products I’ve worked on">
-      <div class="shell band-inner">
-        <span class="band-label">Production work</span>
-        <ul>
-          <li>Sukuk Capital</li>
-          <li>Entertainment</li>
-          <li>Bespokely</li>
-          <li>Letterbird</li>
-          <li>Quit Must</li>
-          <li>Kynami</li>
-          <li>Devex IT</li>
-        </ul>
+    <section class="ticker" aria-label="Products I’ve worked on">
+      <p class="ticker-label">Production work</p>
+      <div class="ticker-window">
+        <div class="ticker-track">
+          <ul>
+            <li>Sukuk Capital</li>
+            <li>Entertainment</li>
+            <li>Bespokely</li>
+            <li>Letterbird</li>
+            <li>Quit Must</li>
+            <li>Kynami</li>
+            <li>Devex IT</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>Sukuk Capital</li>
+            <li>Entertainment</li>
+            <li>Bespokely</li>
+            <li>Letterbird</li>
+            <li>Quit Must</li>
+            <li>Kynami</li>
+            <li>Devex IT</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <section class="shell section" id="work" aria-labelledby="work-title">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">Selected work</p>
-          <h2 id="work-title">AI &amp; machine learning<span>.</span></h2>
-        </div>
-        <div class="section-head-copy">
+      <header class="section-head">
+        <p class="section-index" data-reveal><span>01</span>Selected work</p>
+        <h2 id="work-title" data-split>AI &amp; machine <em>learning</em></h2>
+        <div class="section-head-copy" data-reveal>
           <p>Nine runnable projects with public code, model artifacts, and evaluation on held-out data. Lab experiments use simulated data and say so.</p>
           <a class="text-link" href="projects/#machine-learning">Browse AI case study pages</a>
         </div>
-      </div>
+      </header>
 
-      <section class="lab reveal" id="lab" aria-labelledby="lab-title">
+      <section class="lab" id="lab" aria-labelledby="lab-title" data-reveal>
+        <div class="lab-chrome" aria-hidden="true"><span></span><span></span><span></span><p>model-lab · runs entirely in your browser</p></div>
         <div class="lab-head">
           <div class="lab-title">
             <span class="live-pill">Live</span>
@@ -159,11 +241,12 @@
         </div>
       </section>
 
-      <div class="work-tools">
+      <div class="work-tools" data-reveal>
         <label class="search-field">
           <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.8 3.8"/></svg>
           <span class="sr-only">Filter projects</span>
           <input id="project-search" type="search" placeholder="Filter by name, stack, or topic" autocomplete="off" spellcheck="false">
+          <kbd aria-hidden="true">/</kbd>
         </label>
         <p class="result-count" id="result-count" aria-live="polite"></p>
       </div>
@@ -172,115 +255,137 @@
     </section>
 
     <section class="shell section" id="builds" aria-labelledby="builds-title">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">Runnable products</p>
-          <h2 id="builds-title">Web &amp; backend<span>.</span></h2>
-        </div>
-        <div class="section-head-copy">
+      <header class="section-head">
+        <p class="section-index" data-reveal><span>02</span>Runnable products</p>
+        <h2 id="builds-title" data-split>Web &amp; <em>backend</em></h2>
+        <div class="section-head-copy" data-reveal>
           <p>Local-first apps with tests, persistence, and the failure paths handled: idempotent payments, audited state changes, and answers that cite their source.</p>
           <a class="text-link" href="projects/#web-backend">Browse web and backend case study pages</a>
         </div>
-      </div>
+      </header>
       <div class="project-grid" id="web-grid"></div>
     </section>
 
-    <section class="shell section" id="mobile" aria-labelledby="mobile-title">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">Mobile</p>
-          <h2 id="mobile-title">Mobile engineering<span>.</span></h2>
-        </div>
-        <div class="section-head-copy">
-          <p>Published apps, production case studies, and Flutter source projects.</p>
-          <a class="text-link" href="projects/#mobile-engineering">Browse mobile case study pages</a>
+    <section class="section section--mobile" id="mobile" aria-labelledby="mobile-title">
+      <div class="shell">
+        <header class="section-head">
+          <p class="section-index" data-reveal><span>03</span>Mobile</p>
+          <h2 id="mobile-title" data-split>Mobile <em>engineering</em></h2>
+          <div class="section-head-copy" data-reveal>
+            <p>Published apps, production case studies, and Flutter source projects.</p>
+            <a class="text-link" href="projects/#mobile-engineering">Browse mobile case study pages</a>
+          </div>
+        </header>
+      </div>
+      <div class="showcase" id="app-showcase" hidden>
+        <div class="showcase-sticky">
+          <div class="shell showcase-head">
+            <p class="showcase-kicker"><span class="pulse" aria-hidden="true"></span>In the App Store and Google Play</p>
+            <p class="showcase-count" aria-hidden="true"><span id="showcase-current">01</span> / <span id="showcase-total">05</span></p>
+          </div>
+          <div class="showcase-viewport">
+            <ul class="showcase-track" id="showcase-track"></ul>
+          </div>
+          <div class="shell showcase-foot" aria-hidden="true"><span class="showcase-bar"><span></span></span><span class="showcase-hint">Scroll to browse</span></div>
         </div>
       </div>
-      <div class="project-grid" id="mobile-grid"></div>
+      <div class="shell">
+        <div class="project-grid" id="mobile-grid"></div>
+      </div>
     </section>
 
+    <div class="kinetic" aria-hidden="true">
+      <div class="kinetic-row"><div class="kinetic-track"><span>Mobile apps</span><i>✦</i><span class="outline">Backend services</span><i>✦</i><span>Applied machine learning</span><i>✦</i><span class="outline">Shipped to production</span><i>✦</i><span>Mobile apps</span><i>✦</i><span class="outline">Backend services</span><i>✦</i><span>Applied machine learning</span><i>✦</i><span class="outline">Shipped to production</span><i>✦</i></div></div>
+      <div class="kinetic-row kinetic-row--reverse"><div class="kinetic-track"><span class="outline">Flutter</span><i>✦</i><span>TypeScript</span><i>✦</i><span class="outline">Python</span><i>✦</i><span>PyTorch</span><i>✦</i><span class="outline">Node.js</span><i>✦</i><span>Firebase</span><i>✦</i><span class="outline">Flutter</span><i>✦</i><span>TypeScript</span><i>✦</i><span class="outline">Python</span><i>✦</i><span>PyTorch</span><i>✦</i><span class="outline">Node.js</span><i>✦</i><span>Firebase</span><i>✦</i></div></div>
+    </div>
+
     <section class="shell section" id="experience" aria-labelledby="experience-title">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">Experience</p>
-          <h2 id="experience-title">Where I’ve worked<span>.</span></h2>
+      <header class="section-head">
+        <p class="section-index" data-reveal><span>04</span>Experience</p>
+        <h2 id="experience-title" data-split>Where I’ve <em>worked</em></h2>
+        <div class="section-head-copy" data-reveal>
+          <p>More than five years building and shipping production software in fintech, consumer apps, and logistics.</p>
         </div>
-        <div class="section-head-copy">
-          <p>More than four years building and shipping production software in fintech, consumer apps, and logistics.</p>
-        </div>
+      </header>
+      <div class="timeline-wrap">
+        <div class="timeline-track" aria-hidden="true"><span id="timeline-fill"></span></div>
+        <ol class="timeline" id="timeline">
+          <li data-reveal>
+            <time datetime="2024-10">Oct 2024 – Present</time>
+            <div class="timeline-role"><h3>Osul Technologies (Sukuk Capital)</h3><p class="role">Flutter Developer</p></div>
+            <div class="timeline-copy">
+              <p>Lead Flutter development for investment, wallet, and repayment flows. Integrate banking and payment APIs and manage release automation.</p>
+              <a class="text-link" href="projects/sukuk-capital/">Sukuk Capital case study</a>
+            </div>
+          </li>
+          <li data-reveal>
+            <time datetime="2022-06">Jun 2022 – Jun 2024</time>
+            <div class="timeline-role"><h3>TxLabz</h3><p class="role">Software Engineer</p></div>
+            <div class="timeline-copy">
+              <p>Built mobile and API-backed features, contributed reusable components, and worked with designers and engineers to release client applications.</p>
+            </div>
+          </li>
+          <li data-reveal>
+            <time datetime="2021-08">Aug 2021 – Apr 2022</time>
+            <div class="timeline-role"><h3>Geeklone Technology</h3><p class="role">Mobile Application Developer</p></div>
+            <div class="timeline-copy">
+              <p>Worked on Flutter development, release testing, and on-device classification for content filtering.</p>
+              <a class="text-link" href="projects/quit-must/">Quit Must case study</a>
+            </div>
+          </li>
+          <li data-reveal>
+            <time datetime="2020-10">Oct 2020 – May 2021</time>
+            <div class="timeline-role"><h3>Devex IT</h3><p class="role">Mobile Application Developer</p></div>
+            <div class="timeline-copy">
+              <p>Built order status, driver updates, and delivery confirmation flows for a cross-platform logistics app.</p>
+              <a class="text-link" href="projects/devex-delivery/">Devex IT case study</a>
+            </div>
+          </li>
+        </ol>
       </div>
-      <ol class="timeline reveal">
-        <li>
-          <time datetime="2024-10">Oct 2024 – Present</time>
-          <div><h3>Sukuk Capital</h3><p class="role">Application Developer</p></div>
-          <div class="timeline-copy">
-            <p>Lead Flutter development for investment, wallet, and repayment flows. Integrate banking and payment APIs and manage release automation.</p>
-            <a class="text-link" href="projects/sukuk-capital/">Sukuk Capital case study</a>
-          </div>
-        </li>
-        <li>
-          <time datetime="2022-06">Jun 2022 – Jun 2024</time>
-          <div><h3>TxLabz</h3><p class="role">Software Engineer</p></div>
-          <div class="timeline-copy">
-            <p>Built mobile and API-backed features, contributed reusable components, and worked with designers and engineers to release client applications.</p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2021-08">Aug 2021 – Apr 2022</time>
-          <div><h3>Geek Lone Technology</h3><p class="role">Mobile Application Developer</p></div>
-          <div class="timeline-copy">
-            <p>Worked on Flutter development, release testing, and on-device classification for content filtering.</p>
-            <a class="text-link" href="projects/quit-must/">Quit Must case study</a>
-          </div>
-        </li>
-        <li>
-          <time datetime="2020-10">Oct 2020 – May 2021</time>
-          <div><h3>Devex IT</h3><p class="role">Mobile Application Developer</p></div>
-          <div class="timeline-copy">
-            <p>Built order status, driver updates, and delivery confirmation flows for a cross-platform logistics app.</p>
-            <a class="text-link" href="projects/devex-delivery/">Devex IT case study</a>
-          </div>
-        </li>
-      </ol>
     </section>
 
     <section class="shell section" id="skills" aria-labelledby="skills-title">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">Skills</p>
-          <h2 id="skills-title">What I work with<span>.</span></h2>
-        </div>
-        <div class="section-head-copy">
+      <header class="section-head">
+        <p class="section-index" data-reveal><span>05</span>Skills</p>
+        <h2 id="skills-title" data-split>What I work <em>with</em></h2>
+        <div class="section-head-copy" data-reveal>
           <p>The tools behind the projects on this page, grouped by the kind of work they support.</p>
         </div>
-      </div>
-      <div class="skills-grid reveal">
-        <article class="skill">
+      </header>
+      <div class="skills-grid" data-reveal="stagger">
+        <article class="skill" data-spotlight>
+          <svg class="skill-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M13 7h6m-5 18h4"/></svg>
           <h3>Mobile development</h3>
           <p>Investment, wallet, offers, and delivery apps for iOS and Android.</p>
           <ul><li>Flutter</li><li>Dart</li><li>Riverpod</li><li>Dio</li></ul>
         </article>
-        <article class="skill">
+        <article class="skill" data-spotlight>
+          <svg class="skill-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="4" width="22" height="8" rx="2"/><rect x="5" y="20" width="22" height="8" rx="2"/><path d="M16 12v8M9 8h2m-2 16h2m4 0h8M15 8h8"/></svg>
           <h3>Backend &amp; integrations</h3>
           <p>Payment and banking APIs, scheduled jobs, and idempotent processing.</p>
           <ul><li>TypeScript</li><li>Node.js</li><li>REST APIs</li><li>Firebase</li></ul>
         </article>
-        <article class="skill">
+        <article class="skill" data-spotlight>
+          <svg class="skill-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5v22h22M9 21l6-7 5 4 7-9"/><circle cx="15" cy="14" r="1.5"/><circle cx="20" cy="18" r="1.5"/><circle cx="27" cy="9" r="1.5"/></svg>
           <h3>Machine learning</h3>
           <p>Forecasting, ranking, and recommendations evaluated on later data.</p>
           <ul><li>Python</li><li>pandas</li><li>scikit-learn</li><li>SciPy</li></ul>
         </article>
-        <article class="skill">
+        <article class="skill" data-spotlight>
+          <svg class="skill-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="7" width="24" height="18" rx="3"/><circle cx="16" cy="16" r="4.5"/><path d="M4 12h4m16 0h4M16 11.5V7m0 18v-4.5"/></svg>
           <h3>Computer vision</h3>
           <p>Detection and recognition models exported for local inference.</p>
           <ul><li>PyTorch</li><li>ONNX</li><li>OpenCV</li></ul>
         </article>
-        <article class="skill">
+        <article class="skill" data-spotlight>
+          <svg class="skill-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="26" height="20" rx="2"/><path d="M3 12h26M13 17l-3 3 3 3m6-6 3 3-3 3"/></svg>
           <h3>Web &amp; data</h3>
           <p>Server-rendered tools, accessible interfaces, and dependable storage.</p>
           <ul><li>Flask</li><li>HTML &amp; CSS</li><li>JavaScript</li><li>SQLite</li></ul>
         </article>
-        <article class="skill">
+        <article class="skill" data-spotlight>
+          <svg class="skill-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 17.5 12.5 24 26 8.5"/><path d="M4 4h6M4 4v6m24 18h-6m6 0v-6"/></svg>
           <h3>Delivery &amp; quality</h3>
           <p>Release automation and tests that cover the failure paths.</p>
           <ul><li>GitHub Actions</li><li>Shorebird</li><li>Docker</li><li>Automated tests</li></ul>
@@ -289,68 +394,80 @@
     </section>
 
     <section class="section services" id="services" aria-labelledby="services-title">
-      <div class="shell">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow">Services</p>
-            <h2 id="services-title">Ways I can help<span>.</span></h2>
-          </div>
-          <div class="section-head-copy">
-            <p>I work with founders and engineering teams on new products, individual features, and existing codebases.</p>
-          </div>
-        </div>
-        <div class="services-grid reveal">
-          <article class="service">
+      <div class="shell services-layout">
+        <header class="services-intro">
+          <p class="section-index" data-reveal><span>06</span>Services</p>
+          <h2 id="services-title" data-split>Ways I can <em>help</em></h2>
+          <p data-reveal>I work with founders and engineering teams on new products, individual features, and existing codebases.</p>
+          <a class="button button-quiet" href="#contact" data-reveal data-magnetic>Start a conversation</a>
+        </header>
+        <ol class="services-list" role="list">
+          <li class="service">
+            <span class="service-number">01</span>
+            <div>
+              <h3>Mobile engineering</h3>
+              <p>Flutter for iOS and Android, store releases, and fixes to existing apps.</p>
+            </div>
             <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M13 7h6m-5 18h4"/></svg>
-            <h3>Mobile engineering</h3>
-            <p>Flutter for iOS and Android, store releases, and fixes to existing apps.</p>
-          </article>
-          <article class="service">
+          </li>
+          <li class="service">
+            <span class="service-number">02</span>
+            <div>
+              <h3>APIs &amp; integrations</h3>
+              <p>Payment and banking integrations, scheduled jobs, and operational tools that handle failures predictably.</p>
+            </div>
             <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="4" width="22" height="8" rx="2"/><rect x="5" y="20" width="22" height="8" rx="2"/><path d="M16 12v8M9 8h2m-2 16h2m4 0h8M15 8h8"/></svg>
-            <h3>APIs &amp; integrations</h3>
-            <p>Payment and banking integrations, scheduled jobs, and operational tools that handle failures predictably.</p>
-          </article>
-          <article class="service">
+          </li>
+          <li class="service">
+            <span class="service-number">03</span>
+            <div>
+              <h3>Applied AI &amp; data</h3>
+              <p>Model training, practical evaluation, and deployment into web and mobile workflows.</p>
+            </div>
             <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5v22h22M9 21l6-7 5 4 7-9"/><circle cx="15" cy="14" r="1.5"/><circle cx="20" cy="18" r="1.5"/><circle cx="27" cy="9" r="1.5"/></svg>
-            <h3>Applied AI &amp; data</h3>
-            <p>Model training, practical evaluation, and deployment into web and mobile workflows.</p>
-          </article>
-          <article class="service">
+          </li>
+          <li class="service">
+            <span class="service-number">04</span>
+            <div>
+              <h3>Web products</h3>
+              <p>MVPs, internal dashboards, and customer-facing flows that work across devices.</p>
+            </div>
             <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="26" height="20" rx="2"/><path d="M3 12h26M13 17l-3 3 3 3m6-6 3 3-3 3"/></svg>
-            <h3>Web products</h3>
-            <p>MVPs, internal dashboards, and customer-facing flows that work across devices.</p>
-          </article>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <section class="shell section about" id="about" aria-labelledby="about-title">
-      <div class="reveal">
-        <p class="eyebrow">About</p>
-        <h2 id="about-title">Farhan Ali<span>.</span></h2>
-      </div>
-      <div class="about-copy reveal">
-        <p class="lead">I’m a software engineer based in Pakistan with more than four years of experience building and shipping production software.</p>
-        <p>I led mobile architecture and development for Sukuk Capital’s investment app, including its wallet, portfolio, payment integrations, and release pipeline. My work also spans in-app offers for Entertainment, recurring donations for Kynami, and on-device classification for Quit Must.</p>
-        <p>Alongside client work I build runnable projects in the open. Each one has setup steps, tests, and a plain account of what it can and can’t do.</p>
-        <dl class="facts">
+      <div class="about-side">
+        <p class="section-index" data-reveal><span>07</span>About</p>
+        <h2 id="about-title" data-split>Farhan <em>Ali</em></h2>
+        <dl class="facts" data-reveal>
           <div><dt>Based in</dt><dd>Pakistan</dd></div>
-          <div><dt>Experience</dt><dd>4+ years</dd></div>
+          <div><dt>Experience</dt><dd>5+ years</dd></div>
           <div><dt>Focus</dt><dd>Mobile · Backend · ML</dd></div>
         </dl>
-        <div class="inline-links"><a class="text-link" href="https://github.com/FarhanAli-98">GitHub</a><a class="text-link" href="https://www.linkedin.com/in/farhan-a-64a254209/">LinkedIn</a></div>
+      </div>
+      <div class="about-copy">
+        <p class="lead" data-words>I’m a software engineer based in Pakistan with more than five years of experience building and shipping production software.</p>
+        <p data-reveal>I led mobile architecture and development for Sukuk Capital’s investment app, including its wallet, portfolio, payment integrations, and release pipeline. My work also spans in-app offers for Entertainment, recurring donations for Kynami, and on-device classification for Quit Must.</p>
+        <p data-reveal>Alongside client work I build runnable projects in the open. Each one has setup steps, tests, and a plain account of what it can and can’t do.</p>
+        <div class="inline-links" data-reveal><a class="text-link" href="https://github.com/FarhanAli-98">GitHub</a><a class="text-link" href="https://www.linkedin.com/in/farhan-a-64a254209/">LinkedIn</a></div>
       </div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="shell contact-inner reveal">
-        <div>
-          <p class="eyebrow">Contact</p>
-          <h2 id="contact-title">Tell me what<br> you’re building<span>.</span></h2>
-          <p>Share what you’re working on and where you could use a hand.</p>
+      <div class="contact-glow" aria-hidden="true"><span></span><span></span></div>
+      <div class="shell contact-inner">
+        <p class="section-index" data-reveal><span>08</span>Contact</p>
+        <h2 id="contact-title" class="contact-title" data-split>Tell me what you’re <em>building</em>.</h2>
+        <div class="contact-row">
+          <p class="contact-copy" data-reveal>Share what you’re working on and where you could use a hand.</p>
+          <a class="contact-orb" href="mailto:farhanalidev1@gmail.com" data-magnetic="0.45"><span>Get in touch</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
         </div>
-        <div class="contact-actions">
+        <div class="contact-actions" data-reveal>
           <a class="button button-primary" href="mailto:farhanalidev1@gmail.com">farhanalidev1@gmail.com</a>
+          <button type="button" class="button button-quiet copy-email" data-copy="farhanalidev1@gmail.com" hidden>Copy email</button>
           <a class="button button-quiet" href="https://www.linkedin.com/in/farhan-a-64a254209/">LinkedIn</a>
           <a class="button button-quiet" href="https://github.com/FarhanAli-98">GitHub</a>
         </div>
@@ -358,10 +475,17 @@
     </section>
   </main>
 
-  <footer class="shell footer">
-    <a class="wordmark" href="./" aria-label="Farhan Ali, home"><span class="mark" aria-hidden="true">fa.</span><span>Farhan Ali</span></a>
-    <div class="inline-links"><a href="projects/">Project directory</a><a href="https://github.com/FarhanAli-98">GitHub</a><a href="https://www.linkedin.com/in/farhan-a-64a254209/">LinkedIn</a><a href="https://github.com/FarhanAli-98/portfolio">Site source</a></div>
-    <p class="footer-credit">Design inspired by <a href="https://www.mitchellsparrow.com/">Mitchell Sparrow’s portfolio</a> · <a href="https://github.com/MitchellSparrow/portfolioWebsite">Reference repository</a></p>
+  <footer class="footer">
+    <div class="shell footer-top">
+      <a class="wordmark" href="./" aria-label="Farhan Ali, home"><span class="mark" aria-hidden="true">fa.</span><span class="wordmark-name">Farhan Ali</span></a>
+      <div class="inline-links"><a href="projects/">Project directory</a><a href="https://github.com/FarhanAli-98">GitHub</a><a href="https://www.linkedin.com/in/farhan-a-64a254209/">LinkedIn</a><a href="https://github.com/FarhanAli-98/portfolio">Site source</a></div>
+      <p class="footer-time"><span class="pulse" aria-hidden="true"></span><span id="local-time">Pakistan</span></p>
+    </div>
+    <p class="footer-wordmark" aria-hidden="true">Farhan Ali</p>
+    <div class="shell footer-bottom">
+      <p>Software engineer · Mobile, backend &amp; applied ML</p>
+      <a class="back-top" href="#main">Back to top <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3m-4 4 4-4 4 4"/></svg></a>
+    </div>
   </footer>
 
   <dialog id="project-dialog" aria-labelledby="dialog-title">
