@@ -627,7 +627,6 @@ html.motion-ready .service:not(.is-active) { opacity: .34; }
   background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 24%, transparent), transparent 82%); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; padding-block: 1.4rem 2rem; border-top: 1px solid var(--line); color: var(--subtle); font-size: .84rem; }
-.footer-credit a { color: var(--muted); }
 .back-top { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); text-decoration: none; }
 .back-top svg { width: 14px; height: 14px; transition: transform .4s var(--ease-out); }
 .back-top:hover { color: var(--ink); }
