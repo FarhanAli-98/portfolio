@@ -182,4 +182,109 @@
         caption: 'The launcher icon bundled with the public assessment source.' },
     ],
   };
+
+  // Development and testing captures. Each image shows source code as committed, or the
+  // unedited output of a local run on 24 Dec 2026, with the commands used in CI.
+  const log = (phase, name, label, alt, caption) => ({ phase, kind: 'evidence', fit: 'contain', src: `assets/build/${name}.webp`, label, alt, caption });
+  const code = (name, alt, caption) => log('build', `${name}-code`, 'Model code', alt, caption);
+  const run = (name, label, alt, caption) => log('build', `${name}-run`, label, alt, caption);
+  const tests = (name, alt, caption) => log('test', `${name}-tests`, 'Test run', alt, caption);
+  const buildLog = {
+    'ml-crop': [
+      code('crop', 'Python source that splits the yield data by year, fits a Ridge model and calibrates the forecast range',
+        'Training code: years before 2014 train the model, 2014–2018 calibrate the range, and 2019–2024 are held out.'),
+      log('build', 'crop-train', 'Retraining run', 'Terminal output from retraining the crop model on World Bank data, with a 235 kg/ha holdout error',
+        'Retraining from the World Bank API reproduces the published model: 235 kg/ha holdout error against a 284 kg/ha baseline.'),
+      tests('crop', 'Ten passing unit tests for the agriculture forecasting app',
+        'All ten tests pass: training from a saved response, input validation, CSRF, security headers and error pages.'),
+    ],
+    'ml-energy': [
+      log('build', 'energy-code', 'Feature code', 'Python source that resamples meter readings by hour and builds lag and temperature features',
+        'Feature engineering: hourly totals, lagged usage from earlier hours, days and weeks, and indoor and outdoor temperature.'),
+      log('build', 'energy-train', 'Retraining run', 'Terminal output from retraining the energy model on the UCI dataset, with a 181 Wh holdout error',
+        'Retraining on the UCI appliances dataset reproduces the published model: 181 Wh holdout error against 188 Wh for the previous hour.'),
+      tests('energy', 'Four passing tests for the energy forecast, input validation and model start-up',
+        'Focused tests for this model: forecasts, rejected inputs, health checks, and refusing to start with a broken model file.'),
+    ],
+    'ml-traffic': [
+      code('traffic', 'Python source that decodes detector output into boxes and removes overlapping detections',
+        'Inference code: confidence filtering, box decoding and non-maximum suppression on the ONNX detector output.'),
+      tests('traffic', 'Four passing tests, including the ONNX detector finding signs in the included road scene',
+        'The detector test runs the real ONNX model on the included road scene and checks that it finds the signs.'),
+    ],
+    'ml-face': [
+      code('face', 'Python source that checks for exactly one face, aligns it and produces a unit-length embedding',
+        'Encoder code: the app rejects photos without exactly one clear face, then aligns it and stores a normalized embedding.'),
+      tests('face', 'Three passing face recognition tests and one skipped photo test',
+        'Gallery rules pass. The photo test is skipped unless a consenting test portrait is supplied locally, so no faces are committed.'),
+    ],
+    'ml-fashion': [
+      code('fashion', 'Python source that ranks related items from purchase history with a popularity fallback',
+        'Ranking code: scores items bought alongside the selection, explains each one, and falls back to popular items.'),
+      tests('fashion', 'Four passing tests for the fashion recommender and the H&M data adapter',
+        'The recommender responds to the selected item, and the H&M CSV adapter is tested on a small fixture.'),
+    ],
+    'ml-transaction-review': [
+      code('transaction', 'Python source that trains a logistic model and sets a review threshold on validation data',
+        'Model code: the review threshold is chosen on validation data, then measured on later, unseen transactions.'),
+      run('transaction', 'Experiment run', 'Terminal output of the held-out evaluation with ROC AUC 0.785 and 55% queue recall',
+        'The evaluation command from CI: ROC AUC 0.785, and the review queue catches 55% of flagged cases. Data is synthetic.'),
+      tests('transaction', 'Four passing tests for the transaction review model',
+        'Tests confirm the score explanation reconstructs the model output and that the ranker beats the base rate.'),
+    ],
+    'ml-delivery-eta': [
+      code('eta', 'Python source for quantile gradient boosting with a conformal calibration step',
+        'Model code: three quantile models give a raw window, and a calibration set widens it to the target coverage.'),
+      run('eta', 'Experiment run', 'Terminal output comparing conformal delivery windows with a historical baseline',
+        'The experiment from CI: 5.4 minute median error and 27 minute windows, against 17.2 and 68.8 for the baseline.'),
+      tests('eta', 'Three passing tests for the delivery ETA model', 'Unit tests for the interval, quantile and data split logic.'),
+    ],
+    'ml-inventory-forecast': [
+      code('inventory', 'Python source for a recursive lag forecaster, a seasonal baseline and the reorder rule',
+        'Forecaster code: each predicted day feeds the next, and the reorder rule covers forecast demand plus a buffer.'),
+      run('inventory', 'Backtest run', 'Terminal output of a 30-origin backtest with 12.4% WAPE against 16.2% for the baseline',
+        'The backtest from CI: 12.4% WAPE across 30 origins, against 16.2% for the seasonal-naive baseline.'),
+      tests('inventory', 'Five passing tests for the inventory forecaster', 'Tests for lag features, rolling origins, prediction and the reorder rule.'),
+    ],
+    'ml-nearby-offers': [
+      code('offers', 'Python source for a pairwise logistic ranker over distance, discount and preference',
+        'Ranker code: learns from pairs of offers a user preferred, using distance, discount and category preference.'),
+      run('offers', 'Evaluation run', 'Terminal output with NDCG@5 of 0.910 for returning users against 0.362 for distance only',
+        'The evaluation from CI: NDCG@5 of 0.910 for returning users and 0.530 for new users, ahead of both baselines.'),
+      tests('offers', 'Four passing tests for the nearby offers ranker', 'Tests for radius filtering, ranking metrics and keeping users separate between splits.'),
+    ],
+    'visual-inspection': [
+      log('build', 'inspection-code', 'Workflow code', 'Python source for the analyze route that takes a lease before calling the vision model',
+        'Route code: a short lease stops two analyses of the same return, and photos are kept if the model is unavailable.'),
+      tests('inspection', 'Nine passing tests for the visual inspection workspace',
+        'Tests cover the analysis lease, retries, invalid photos, CSRF and production settings.'),
+    ],
+    'harborline-help-desk': [
+      log('build', 'support-code', 'Retrieval code', 'Python source for indexing help articles and BM25 scoring',
+        'Retrieval code: articles are indexed by title, keywords and passage, then scored with BM25.'),
+      tests('support', 'Eleven passing tests for the help desk assistant',
+        'Tests check that answers quote the cited passage and that unknown questions get no invented sources.'),
+    ],
+    'giving-ops': [
+      log('build', 'giving-code', 'Scheduler code', 'TypeScript source that queues due monthly gifts without creating duplicates',
+        'Scheduler code: a unique key on each gift and date means a rerun never queues the same payment twice.'),
+      tests('giving', 'Six passing Node.js tests for the Giving Ops scheduler',
+        'Tests include reopening an interrupted run without a second capture, and a clean shutdown on SIGTERM.'),
+    ],
+    'dispatch-desk': [
+      log('build', 'dispatch-code', 'State machine code', 'Python source for delivery status transitions and recipient code checks',
+        'State machine code: only the assigned driver can update a delivery, and delivery needs the recipient’s code.'),
+      tests('dispatch', 'Thirteen passing tests for Dispatch Desk',
+        'Tests cover the audit trail, competing retries, form verification, security headers and shutdown.'),
+    ],
+    'grant-desk': [
+      log('build', 'grant-code', 'Validation code', 'JavaScript source that validates a grant draft before publishing',
+        'Validation code: required fields, length limits, URL slugs and date order are checked before a draft is published.'),
+      tests('grant', 'Four passing Node.js tests for Grant Desk',
+        'Tests check that publishing and migration keep live pages and old links working, and that cross-site posts are refused.'),
+    ],
+  };
+  for (const [id, slides] of Object.entries(buildLog)) {
+    window.PORTFOLIO_GALLERIES[id] = [...(window.PORTFOLIO_GALLERIES[id] || []), ...slides];
+  }
 })();

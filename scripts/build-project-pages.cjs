@@ -106,10 +106,31 @@ function renderImage(slide) {
     assert.equal(new URL(credit[i + 1]).protocol, 'https:');
     credits.push(`<a href="${escape(credit[i + 1])}">${escape(credit[i])}</a>`);
   }
-  return `<figure class="project-figure ${slide.kind === 'portrait' ? 'portrait' : ''}">
+  return `<figure class="project-figure ${slide.kind === 'portrait' || slide.kind === 'photo' ? slide.kind : ''}">
 <a class="full-image" href="${imageSource(slide.src, '../../')}" aria-label="Open full image: ${escape(label)}"><img loading="lazy" decoding="async" src="${imageSource(slide.src, '../../')}" alt="${escape(alt)}"></a>
 <figcaption><strong>${escape(label)}</strong><p>${escape(caption)}</p>${credits.length ? `<p class="credits">${credits.join(' · ')}</p>` : ''}</figcaption>
 </figure>`;
+}
+
+// Same phases as the interactive gallery (gallery.js), so both views group images alike.
+const imagePhases = [
+  ['overview', 'Overview', ''],
+  ['results', 'Results', 'What the finished project produces.'],
+  ['screens', 'App screens', ''],
+  ['build', 'Development', 'Source code from the repository and the experiment runs used to check the model.'],
+  ['test', 'Testing', 'Unedited output from the same test commands that run in CI.'],
+];
+const phaseOf = slide => slide.phase || (slide.kind === 'photo' ? 'overview' : slide.kind === 'portrait' ? 'screens' : 'results');
+
+function renderImages(slides) {
+  const groups = imagePhases.map(([key, name, note]) => ({ key, name, note, slides: slides.filter(slide => phaseOf(slide) === key) }))
+    .filter(group => group.slides.length);
+  assert.equal(groups.reduce((total, group) => total + group.slides.length, 0), slides.length, 'Every image needs a known phase.');
+  if (groups.length === 1) return `<div class="project-images">${slides.map(renderImage).join('')}</div>`;
+  const index = groups.map(group => `<a href="#images-${group.key}">${escape(group.name)} <span>${group.slides.length}</span></a>`).join('');
+  return `<nav class="image-phases" aria-label="Image sections">${index}</nav>
+${groups.map(group => `<div class="image-group" id="images-${group.key}"><h3>${escape(group.name)}</h3>${group.note ? `<p class="section-note">${escape(group.note)}</p>` : ''}
+<div class="project-images">${group.slides.map(renderImage).join('')}</div></div>`).join('\n')}`;
 }
 
 function renderPath(path, index) {
@@ -149,7 +170,7 @@ for (const [id, slug] of Object.entries(routes)) {
   }).join('');
   const actions = project.links.slice(0, 3).map(({ label, url }, index) =>
     `<a class="button ${index ? 'button-quiet' : 'button-primary'}" href="${escape(url)}">${escape(label)}</a>`).join('');
-  const cover = slides.find(slide => slide.src);
+  const cover = slides.find(slide => slide.src && !['build', 'test'].includes(slide.phase));
   write(slug, page({
     title: project.title,
     description: project.description,
@@ -175,7 +196,7 @@ ${live ? `<section class="page-section" aria-labelledby="demo"><h2 id="demo">Liv
 <section class="page-section" aria-labelledby="how"><h2 id="how">${escape(story.heading)}</h2>
 <dl class="story-points">${story.points.map(([label, detail]) => `<div class="story-point"><dt>${escape(label)}</dt><dd>${escape(detail)}</dd></div>`).join('')}</dl></section>
 <section class="page-section" aria-labelledby="images"><h2 id="images">Project images</h2>
-<div class="project-images">${slides.map(renderImage).join('')}</div></section>
+${renderImages(slides)}</section>
 <section class="page-section" aria-labelledby="workflow"><h2 id="workflow">Workflow diagrams</h2>
 <nav class="page-links" aria-label="Workflow paths">${paths.map((path, i) => `<a href="#path-${i + 1}">${escape(path.label)}</a>`).join('')}</nav>
 ${paths.map(renderPath).join('')}
