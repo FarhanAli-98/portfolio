@@ -100,10 +100,11 @@
         });
         const error = h('p', { class: 'demo-error', role: 'alert', hidden: true });
         const reset = h('button', { type: 'button', class: 'button button-quiet button-small', text: 'Reset to recorded values' });
+        const runButton = h('button', { type: 'submit', class: 'button button-primary button-small', text: 'Run forecast' });
         const form = h('form', { class: 'demo-inputs', novalidate: true },
           h('div', { class: 'demo-field demo-field--wide' }, h('label', { for: select.id, text: kind === 'crop' ? 'Historical case (holdout)' : 'Recorded hour (holdout)' }), select),
           h('div', { class: 'demo-fields' }, inputs.map(item => item.field)),
-          h('div', { class: 'demo-actions' }, h('button', { type: 'submit', class: 'button button-primary button-small', text: 'Run forecast' }), reset),
+          h('div', { class: 'demo-actions' }, runButton, reset),
           error);
 
         const kicker = h('p', { class: 'demo-kicker' });
@@ -200,7 +201,18 @@
         }
         select.addEventListener('change', () => fill(cases[Number(select.value)]));
         reset.addEventListener('click', () => fill(current));
-        form.addEventListener('submit', event => { event.preventDefault(); update(); });
+        // The forecast already follows every edit, so a click on Run shows that the model ran again:
+        // the result replays its entrance and the button confirms for a moment.
+        let ranTimer = 0;
+        function showRun() {
+          output.classList.remove('is-ran');
+          void output.offsetWidth;
+          output.classList.add('is-ran');
+          runButton.textContent = error.hidden ? 'Forecast updated ✓' : 'Check the inputs';
+          clearTimeout(ranTimer);
+          ranTimer = setTimeout(() => { runButton.textContent = 'Run forecast'; output.classList.remove('is-ran'); }, 1400);
+        }
+        form.addEventListener('submit', event => { event.preventDefault(); update(); showRun(); });
         form.addEventListener('input', event => { if (event.target !== select) update(); });
         fill(current);
       }).catch(problem => { if (alive) root.replaceChildren(status(problem.message, 'error')); });
