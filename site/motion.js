@@ -219,7 +219,7 @@
     let ringY = y;
     let frame = 0;
     const follow = () => {
-      const ease = paused() ? 1 : 0.2;
+      const ease = paused() ? 1 : 0.55;
       ringX += (x - ringX) * ease;
       ringY += (y - ringY) * ease;
       ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;

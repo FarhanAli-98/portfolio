@@ -135,3 +135,17 @@
   .demo-plot { gap: .3rem; }
   .demo-bar-label { font-size: .58rem; }
 }
+
+/* A click on Run forecast replays the result so the run is visible even when the numbers are unchanged. */
+.demo-output.is-ran .demo-result { animation: demo-ran .9s var(--ease-out, ease-out); }
+.demo-output.is-ran .demo-bar { animation: demo-bar-grow .8s var(--ease-out, ease-out) both; transform-origin: 50% 100%; }
+.demo-output.is-ran .demo-column:nth-child(3) .demo-bar { animation-delay: .06s; }
+.demo-output.is-ran .demo-column:nth-child(4) .demo-bar { animation-delay: .12s; }
+.demo-output.is-ran .demo-column:nth-child(5) .demo-bar { animation-delay: .18s; }
+@keyframes demo-ran {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--project-color, var(--accent)), transparent 40%); transform: scale(.985); }
+  60% { box-shadow: 0 0 0 10px transparent; transform: scale(1.01); }
+  100% { box-shadow: 0 0 0 0 transparent; transform: none; }
+}
+@keyframes demo-bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+html[data-motion="paused"] .demo-output.is-ran .demo-result, html[data-motion="paused"] .demo-output.is-ran .demo-bar { animation: none; }
